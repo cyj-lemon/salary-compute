@@ -21,7 +21,7 @@
 
 2026-11-26 检索并保存政策资料；广东新养老文件已公布，广州、深圳已按 1 月统一下限、7 月新上下限更新。广东失业费率继续暂行；杭州失业个人 0.5%，单位根据降费到期及常规文件暂按 1.5% 估算，页面明确提示。20 份网页/PDF 已归档，1 个旧失业费率文件本地下载 403，保留官网链接和失败记录。详见 [政策资料](./docs/policies/README.md)。本轮没有将其他城市未全量复核的参数宣称为 11 月已全面核验。
 
-46 项测试与生产构建通过；已在本机 Chrome 完成杭州主流程、五城对比和政策时间轴的浏览器验收，无运行错误。发布目标为 `cyj-lemon/salary-compute` 的 `main` 分支，推送后通过现有 GitHub Pages 工作流自动部署，[部署状态以 GitHub Actions 为准](https://github.com/cyj-lemon/salary-compute/actions/workflows/deploy.yml)。后续继续跟踪失业费率的直接执行文件。
+46 项测试与生产构建通过；杭州政策与响应式改动已推送至 `cyj-lemon/salary-compute` 的 `main`，并经 GitHub Actions 成功部署。[在线使用](https://cyj-lemon.github.io/salary-compute/) · [本次应用部署记录](https://github.com/cyj-lemon/salary-compute/actions/runs/45852085204)。线上 390px 和 1440px 已验证杭州计算、月度详情、五城对比及政策时间轴，资源文件与本地验收构建一致，无运行错误。后续继续跟踪失业费率的直接执行文件。
 
 ## 3. 已完成内容
 
@@ -349,14 +349,17 @@
 
 ## 11. 进度日志
 
-### 2026-11-26：GitHub Pages 发布准备
+### 2026-11-26：GitHub Pages 发布完成
 
 - 用户授权将杭州政策和响应式适配一并推送部署。
 - 已获取远端最新状态，确认本地 `main` 与 `origin/main` 一致，无需合并；SSH 连接正常。
 - 已确认公开仓库 `cyj-lemon/salary-compute` 的 Pages 功能已开启，`.github/workflows/deploy.yml` 处于启用状态，最近一次部署成功。
 - 发布前 46 项测试、生产构建、浏览器多尺寸验收和 `git diff --check` 均通过。
 - 本次提交包含杭州与广东养老政策更新、公开政策归档及下载脚本、手机/平板/PC 适配、测试和说明文档；构建产物由 Actions 生成。
-- 下一步：推送 `main` 后跟进对应提交的 Actions 运行，并检查线上杭州计算和手机布局。部署结果保存在上述 Actions 记录中。
+- 应用提交 `4573a492aa57863db80d21f73c5f430184bd5712` 已推送，Actions 运行 `45852085204` 的安装、46 项测试、构建及 Pages 部署全部成功。
+- 线上地址 https://cyj-lemon.github.io/salary-compute/ 返回 200；390px 手机与 1440px PC 均验证杭州标准结果 433,154.06 元、月份展开、五城对比和政策时间轴，无页面溢出或运行错误。线上 JS/CSS 文件名与验收构建一致。
+- 发布记录及 README 在线入口使用单独文档提交同步；该提交仅改文档并跳过重复构建，线上应用对应上述已验证提交。
+- 下一步：继续跟踪待确认的失业费率；后续功能修改仍通过 `main` 推送触发 Pages 发布。
 
 ### 2026-11-26：移动端与 PC 响应式适配
 
