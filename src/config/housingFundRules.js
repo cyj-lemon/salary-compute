@@ -1,3 +1,5 @@
+import { HANGZHOU_POLICY_SOURCES as hangzhou } from './hangzhouPolicySources.js'
+
 const source = (name, url) => ({ name, url })
 
 const beijing = source(
@@ -30,6 +32,7 @@ const shenzhenNewEmployee = source(
 )
 
 export const HOUSING_FUND_DEFAULT_RATES = {
+  hangzhou: 0.12,
   beijing: 0.12,
   shanghai: 0.07,
   guangzhou: 0.12,
@@ -37,6 +40,7 @@ export const HOUSING_FUND_DEFAULT_RATES = {
 }
 
 export const HOUSING_FUND_RATE_LIMITS = {
+  hangzhou: { min: 0.05, max: 0.12, step: 0.01 },
   beijing: { min: 0.05, max: 0.12, step: 0.01 },
   shanghai: { min: 0.05, max: 0.07, step: 0.01 },
   guangzhou: { min: 0.05, max: 0.12, step: 0.01 },
@@ -57,6 +61,18 @@ const rule = (effectiveFrom, effectiveTo, lowerLimit, upperLimit, sourceValue, e
 })
 
 export const HOUSING_FUND_RULES = {
+  hangzhou: [
+    // 1 月最低工资调整影响下限；7 月年度调整影响上限，不能把两者都推迟到 7 月。
+    rule('2026-01-01', '2026-06-30', 2660, 40694, hangzhou.fund2025, {
+      amountRounding: 'yuan',
+      roundingSource: hangzhou.fundRounding,
+      lowerLimitSource: hangzhou.fundMinimum,
+    }),
+    rule('2026-07-01', '2027-06-30', 2660, 42151, hangzhou.fund2026, {
+      amountRounding: 'yuan',
+      roundingSource: hangzhou.fundRounding,
+    }),
+  ],
   beijing: [
     rule('2026-01-01', '2026-06-30', 2540, 35811, beijing),
     rule('2026-07-01', '2026-12-31', 2540, 36348, beijing),

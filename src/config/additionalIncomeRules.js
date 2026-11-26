@@ -1,3 +1,5 @@
+import { HANGZHOU_POLICY_SOURCES } from './hangzhouPolicySources.js'
+
 const source = (name, url) => ({ name, url })
 
 const wageTotalSource = source(
@@ -11,6 +13,7 @@ const housingAllowanceSource = source(
 )
 
 const citySources = {
+  hangzhou: HANGZHOU_POLICY_SOURCES.medical,
   beijing: source(
     '北京市人社局：社保缴费工资基数为本人上年度月平均工资',
     'https://rsj.beijing.gov.cn/xxgk/2024zcjd/202608/t20260821_4831476.html',
@@ -30,6 +33,7 @@ const citySources = {
 }
 
 const fundSources = {
+  hangzhou: HANGZHOU_POLICY_SOURCES.fund2026,
   beijing: source(
     '北京公积金中心：缴存基数按上年度工资总额计算',
     'https://gjj.beijing.gov.cn/web/zwgk61/_300662/436172351/index.html',
@@ -60,6 +64,7 @@ const annualAverageRule = (city) => ({
 })
 
 export const ADDITIONAL_INCOME_RULES = {
+  hangzhou: annualAverageRule('hangzhou'),
   beijing: annualAverageRule('beijing'),
   shanghai: annualAverageRule('shanghai'),
   guangzhou: annualAverageRule('guangzhou'),

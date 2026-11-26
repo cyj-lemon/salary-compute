@@ -6,6 +6,7 @@ import { calculateSocialInsurance } from '../src/calculators/socialInsuranceCalc
 import { calculateHousingFund } from '../src/calculators/housingFundCalculator.js'
 import { calculateIncome, compareCities } from '../src/calculators/incomeCalculator.js'
 import { calculateEquityTax } from '../src/calculators/equityTaxCalculator.js'
+import { CITY_META } from '../src/config/cityRules.js'
 import { HOUSING_FUND_DEFAULT_RATES } from '../src/config/housingFundRules.js'
 import { calculateSpecialDeduction } from '../src/config/specialDeductions.js'
 import { getEffectiveRule } from '../src/calculators/policy.js'
@@ -149,7 +150,7 @@ test('广州失业保险 7 月起按 2025 年在岗职工平均工资更新上�
 test('深圳养老、医保、失业使用独立缴费基数', () => {
   const august = calculateSocialInsurance({ city: 'shenzhen', date: '2026-08-15', salary: 30000 })
   const september = calculateSocialInsurance({ city: 'shenzhen', date: '2026-09-15', salary: 30000 })
-  assert.equal(august.items.find((item) => item.key === 'pension').actualBase, 27549)
+  assert.equal(august.items.find((item) => item.key === 'pension').actualBase, 27603)
   assert.equal(august.items.find((item) => item.key === 'medical').actualBase, 30000)
   assert.equal(august.items.find((item) => item.key === 'unemployment').actualBase, 2520)
   assert.equal(september.items.find((item) => item.key === 'unemployment').actualBase, 2700)
@@ -322,11 +323,11 @@ test('四城市 6 月到 7 月及 8 月到 9 月政策切换基数完整回归',
     },
     guangzhou: {
       june: { pension: 27549, medical: 31170, unemployment: 41697, injury: 100000, maternity: 31170, fund: 39579 },
-      july: { pension: 27549, medical: 31170, unemployment: 42933, injury: 100000, maternity: 31170, fund: 41697 },
+      july: { pension: 27603, medical: 31170, unemployment: 42933, injury: 100000, maternity: 31170, fund: 41697 },
     },
     shenzhen: {
       june: { pension: 27549, medical: 33633, unemployment: 2520, injury: 100000, maternity: 33633, fund: 44940 },
-      july: { pension: 27549, medical: 33633, unemployment: 2520, injury: 100000, maternity: 33633, fund: 48471 },
+      july: { pension: 27603, medical: 33633, unemployment: 2520, injury: 100000, maternity: 33633, fund: 48471 },
     },
   }
   const lowerLimitCases = {
@@ -339,12 +340,12 @@ test('四城市 6 月到 7 月及 8 月到 9 月政策切换基数完整回归',
       september: { pension: 7546, medical: 7546, unemployment: 7546, injury: 7546, maternity: 7546, fund: 2740 },
     },
     guangzhou: {
-      august: { pension: 5510, medical: 6234, unemployment: 2500, injury: 2500, maternity: 6234, fund: 2500 },
-      september: { pension: 5510, medical: 6234, unemployment: 2680, injury: 2680, maternity: 6234, fund: 2680 },
+      august: { pension: 5521, medical: 6234, unemployment: 2500, injury: 2500, maternity: 6234, fund: 2500 },
+      september: { pension: 5521, medical: 6234, unemployment: 2680, injury: 2680, maternity: 6234, fund: 2680 },
     },
     shenzhen: {
-      august: { pension: 4775, medical: 6727, unemployment: 2520, injury: 2520, maternity: 6727, fund: 2520 },
-      september: { pension: 4775, medical: 6727, unemployment: 2700, injury: 2700, maternity: 6727, fund: 2520 },
+      august: { pension: 5521, medical: 6727, unemployment: 2520, injury: 2520, maternity: 6727, fund: 2520 },
+      september: { pension: 5521, medical: 6727, unemployment: 2700, injury: 2700, maternity: 6727, fund: 2520 },
     },
   }
 
@@ -447,7 +448,7 @@ test('签字费支持按月、半年和一次性三种发放方式', () => {
 })
 
 test('签字费累计预扣个税，但不改变当年缴费基数', () => {
-  for (const city of ['beijing', 'shanghai', 'guangzhou', 'shenzhen']) {
+  for (const city of Object.keys(CITY_META)) {
     const baseline = calculateIncome(baseInput(city, { bonus: 0, housingAllowance: 3000 }))
     for (const schedule of ['monthly', 'semiannual', 'one-time']) {
       const result = calculateIncome(baseInput(city, {
@@ -526,7 +527,7 @@ test('自定义基数只影响对应险种', () => {
   assert.equal(social.items.find((item) => item.key === 'unemployment').actualBase, 2520)
 })
 
-for (const city of ['beijing', 'shanghai', 'guangzhou', 'shenzhen']) {
+for (const city of Object.keys(CITY_META)) {
   test(`${city} 标准案例生成完整且连续的累计预扣结果`, () => {
     const result = calculateIncome(baseInput(city))
     assert.equal(result.months.length, 12)
@@ -549,7 +550,7 @@ test('低工资、超高工资与零奖金边界均可稳定计算', () => {
 })
 
 test('零收入且未声明缴费基数时不产生缴费、个税或负到手', () => {
-  for (const city of ['beijing', 'shanghai', 'guangzhou', 'shenzhen']) {
+  for (const city of Object.keys(CITY_META)) {
     const result = calculateIncome(baseInput(city, { salary: 0, bonus: 0 }))
     assert.deepEqual(result.summary, {
       annualGross: 0,
@@ -670,7 +671,7 @@ test('专项附加扣除覆盖住房和赡养老人全部档位', () => {
 })
 
 test('四城市月度和年度汇总满足收支恒等式', () => {
-  for (const city of ['beijing', 'shanghai', 'guangzhou', 'shenzhen']) {
+  for (const city of Object.keys(CITY_META)) {
     const result = calculateIncome(baseInput(city, {
       housingAllowance: 2000,
       signingBonus: 60000,
@@ -735,11 +736,11 @@ test('四城市月度和年度汇总满足收支恒等式', () => {
 })
 
 test('不支持的城市、年份和无效政策日期会返回明确错误', () => {
-  assert.throws(() => calculateIncome(baseInput('hangzhou')), /不支持的城市：hangzhou/)
+  assert.throws(() => calculateIncome(baseInput('unknown')), /不支持的城市：unknown/)
   assert.throws(() => calculateIncome(baseInput('beijing', { year: 2027 })), /不支持的计算年度：2027/)
   assert.throws(
-    () => calculateHousingFund({ city: 'hangzhou', date: '2026-01-15', salary: 10000, rate: 0.05 }),
-    /不支持的城市：hangzhou/,
+    () => calculateHousingFund({ city: 'unknown', date: '2026-01-15', salary: 10000, rate: 0.05 }),
+    /不支持的城市：unknown/,
   )
   assert.throws(() => getEffectiveRule([{ effectiveFrom: '2026-01-01', effectiveTo: '2026-12-31' }], '2026-02-31'), /无效的政策日期/)
   assert.throws(() => getEffectiveRule([], '2026-01-15'), /缺少可用的政策规则/)

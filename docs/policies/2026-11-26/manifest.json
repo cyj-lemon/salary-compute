@@ -1,0 +1,696 @@
+{
+  "retrievedOn": "2026-11-26",
+  "scope": "杭州新增政策、全国个税规则及广东养老增量复核",
+  "sources": [
+    {
+      "id": "socialBase",
+      "name": "浙江省人社厅：2026 社保基数（浙人社发〔2026〕52号）",
+      "officialUrl": "https://rlsbt.zj.gov.cn/col/col1229506773/art/2026/art_2b4555c11a034b9e874038cbff2f84fb.html",
+      "expectedText": [
+        "缴费",
+        "缴存",
+        "个人所得税",
+        "专项附加扣除",
+        "股权激励"
+      ],
+      "downloads": [
+        {
+          "url": "https://rlsbt.zj.gov.cn/col/col1229506773/art/2026/art_2b4555c11a034b9e874038cbff2f84fb.html",
+          "kind": "official"
+        },
+        {
+          "url": "https://hrlib.ciic-cloud.cn/news/info?id=01m4f3xa76m7qkfafr0en9rns3",
+          "kind": "republication"
+        },
+        {
+          "url": "https://public.ciicbj.cn/hrlib/kb/template/2026/10/09/01m4f3x8d1rbe2t0tsmrmatp6e.pdf",
+          "kind": "republication-pdf",
+          "format": "pdf"
+        }
+      ],
+      "attempts": [
+        {
+          "url": "https://rlsbt.zj.gov.cn/col/col1229506773/art/2026/art_2b4555c11a034b9e874038cbff2f84fb.html",
+          "status": "downloaded"
+        }
+      ],
+      "status": "downloaded",
+      "file": "socialBase-83f33b481834.html",
+      "sha256": "83f33b481834670924ed31e506e65eb378f0417903db9dca8582b2ce06ecf804",
+      "bytes": 11715,
+      "downloadedFrom": "https://rlsbt.zj.gov.cn/col/col1229506773/art/2026/art_2b4555c11a034b9e874038cbff2f84fb.html",
+      "finalUrl": "https://rlsbt.zj.gov.cn/col/col1229506773/art/2026/art_2b4555c11a034b9e874038cbff2f84fb.html",
+      "contentType": "text/html; charset=utf-8",
+      "sourceKind": "official"
+    },
+    {
+      "id": "socialBaseExplanation",
+      "name": "浙江省人社厅：2026 社保基数政策解读",
+      "officialUrl": "https://rlsbt.zj.gov.cn/col/col1229101513/art/2026/art_e8b496ab59834390884b8d375cff1651.html",
+      "expectedText": [
+        "缴费",
+        "缴存",
+        "个人所得税",
+        "专项附加扣除",
+        "股权激励"
+      ],
+      "downloads": [
+        {
+          "url": "https://rlsbt.zj.gov.cn/col/col1229101513/art/2026/art_e8b496ab59834390884b8d375cff1651.html",
+          "kind": "official"
+        },
+        {
+          "url": "https://hrlib.ciic-cloud.cn/news/info?id=01m4f3zq07fxcw61gnzv9j4pxy",
+          "kind": "republication"
+        }
+      ],
+      "attempts": [
+        {
+          "url": "https://rlsbt.zj.gov.cn/col/col1229101513/art/2026/art_e8b496ab59834390884b8d375cff1651.html",
+          "status": "downloaded"
+        }
+      ],
+      "status": "downloaded",
+      "file": "socialBaseExplanation-dc6fe1c78d38.html",
+      "sha256": "dc6fe1c78d3813a396e03812876e64007760b1677e0be4c4272fc738f1f7fea2",
+      "bytes": 16036,
+      "downloadedFrom": "https://rlsbt.zj.gov.cn/col/col1229101513/art/2026/art_e8b496ab59834390884b8d375cff1651.html",
+      "finalUrl": "https://rlsbt.zj.gov.cn/col/col1229101513/art/2026/art_e8b496ab59834390884b8d375cff1651.html",
+      "contentType": "text/html; charset=utf-8",
+      "sourceKind": "official"
+    },
+    {
+      "id": "pension",
+      "name": "浙江省税务局：企业养老单位缴费比例自 2025 年起为 16%",
+      "officialUrl": "https://zhejiang.chinatax.gov.cn/art/2025/1/21/art_22104_630903.html",
+      "expectedText": [
+        "缴费",
+        "缴存",
+        "个人所得税",
+        "专项附加扣除",
+        "股权激励"
+      ],
+      "downloads": [
+        {
+          "url": "https://zhejiang.chinatax.gov.cn/art/2025/1/21/art_22104_630903.html",
+          "kind": "official"
+        }
+      ],
+      "attempts": [
+        {
+          "url": "https://zhejiang.chinatax.gov.cn/art/2025/1/21/art_22104_630903.html",
+          "status": "downloaded"
+        }
+      ],
+      "status": "downloaded",
+      "file": "pension-f4fe7f111a69.html",
+      "sha256": "f4fe7f111a6940d6d1eb42e2f35c4c91a80bbc6bddf6cc8cdbf4cded17743e8d",
+      "bytes": 9519,
+      "downloadedFrom": "https://zhejiang.chinatax.gov.cn/art/2025/1/21/art_22104_630903.html",
+      "finalUrl": "https://zhejiang.chinatax.gov.cn/art/2025/1/21/art_22104_630903.html",
+      "contentType": "text/html",
+      "sourceKind": "official"
+    },
+    {
+      "id": "medical",
+      "name": "杭州市政府公报：基本医疗保障办法（杭政函〔2025〕88号）",
+      "officialUrl": "https://z.hangzhou.com.cn/2020/hzrmzfgb/content/content_9124089.html",
+      "expectedText": [
+        "缴费",
+        "缴存",
+        "个人所得税",
+        "专项附加扣除",
+        "股权激励"
+      ],
+      "downloads": [
+        {
+          "url": "https://z.hangzhou.com.cn/2020/hzrmzfgb/content/content_9124089.html",
+          "kind": "official"
+        }
+      ],
+      "attempts": [
+        {
+          "url": "https://z.hangzhou.com.cn/2020/hzrmzfgb/content/content_9124089.html",
+          "status": "downloaded"
+        }
+      ],
+      "status": "downloaded",
+      "file": "medical-aad4ed02b89d.html",
+      "sha256": "aad4ed02b89d723a6d86841f0a72601fba8ba358700c637e9a2dd303640df9e8",
+      "bytes": 126113,
+      "downloadedFrom": "https://z.hangzhou.com.cn/2020/hzrmzfgb/content/content_9124089.html",
+      "finalUrl": "https://z.hangzhou.com.cn/2020/hzrmzfgb/content/content_9124089.html",
+      "contentType": "text/html",
+      "sourceKind": "official"
+    },
+    {
+      "id": "unemployment",
+      "name": "浙江省税务局：失业保险常规费率（浙人社发〔2015〕3号）",
+      "officialUrl": "https://zhejiang.chinatax.gov.cn/art/2015/1/15/art_8410_12307.html",
+      "expectedText": [
+        "缴费",
+        "缴存",
+        "个人所得税",
+        "专项附加扣除",
+        "股权激励"
+      ],
+      "downloads": [
+        {
+          "url": "https://zhejiang.chinatax.gov.cn/art/2015/1/15/art_8410_12307.html",
+          "kind": "official"
+        }
+      ],
+      "attempts": [
+        {
+          "url": "https://zhejiang.chinatax.gov.cn/art/2015/1/15/art_8410_12307.html",
+          "status": "failed",
+          "error": "未找到政策正文关键词，可能是拦截页或空壳页面"
+        },
+        {
+          "url": "https://zhejiang.chinatax.gov.cn/art/2015/1/15/art_8410_12307.html",
+          "status": "failed",
+          "error": "未找到政策正文关键词，可能是拦截页或空壳页面"
+        }
+      ],
+      "status": "failed"
+    },
+    {
+      "id": "unemploymentExpiry",
+      "name": "杭州市税务局：2026 年答复明确失业保险阶段性降费已到期",
+      "officialUrl": "https://zhejiang.chinatax.gov.cn/art/2026/5/6/art_13129_654020.html",
+      "expectedText": [
+        "缴费",
+        "缴存",
+        "个人所得税",
+        "专项附加扣除",
+        "股权激励"
+      ],
+      "downloads": [
+        {
+          "url": "https://zhejiang.chinatax.gov.cn/art/2026/5/6/art_13129_654020.html",
+          "kind": "official"
+        }
+      ],
+      "attempts": [
+        {
+          "url": "https://zhejiang.chinatax.gov.cn/art/2026/5/6/art_13129_654020.html",
+          "status": "downloaded"
+        }
+      ],
+      "status": "downloaded",
+      "file": "unemploymentExpiry-b1ad82377f64.html",
+      "sha256": "b1ad82377f64ba4ef08f8f46bc5abdfc06424b7caa939b558fb616a550d26ed1",
+      "bytes": 22840,
+      "downloadedFrom": "https://zhejiang.chinatax.gov.cn/art/2026/5/6/art_13129_654020.html",
+      "finalUrl": "https://zhejiang.chinatax.gov.cn/art/2026/5/6/art_13129_654020.html",
+      "contentType": "text/html",
+      "sourceKind": "official"
+    },
+    {
+      "id": "injury",
+      "name": "浙江省：工伤保险费率管理办法（浙人社发〔2023〕58号）",
+      "officialUrl": "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2758/site/attach/0/106685e5f44b4729be88288d5788bf8f.pdf",
+      "expectedText": [
+        "缴费",
+        "缴存",
+        "个人所得税",
+        "专项附加扣除",
+        "股权激励"
+      ],
+      "downloads": [
+        {
+          "url": "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2758/site/attach/0/106685e5f44b4729be88288d5788bf8f.pdf",
+          "kind": "official",
+          "format": "pdf"
+        }
+      ],
+      "attempts": [
+        {
+          "url": "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2758/site/attach/0/106685e5f44b4729be88288d5788bf8f.pdf",
+          "status": "downloaded"
+        }
+      ],
+      "status": "downloaded",
+      "file": "injury-93229d07ce99.pdf",
+      "sha256": "93229d07ce992dceaa02f3c4a48de48846d87ed563937af813d62072fb59bfa4",
+      "bytes": 313549,
+      "downloadedFrom": "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2758/site/attach/0/106685e5f44b4729be88288d5788bf8f.pdf",
+      "finalUrl": "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2758/site/attach/0/106685e5f44b4729be88288d5788bf8f.pdf",
+      "contentType": "application/pdf",
+      "sourceKind": "official"
+    },
+    {
+      "id": "fund2025",
+      "name": "杭州公积金发布：2025 缴存年度政策问答（杭州网转载）",
+      "officialUrl": "https://hznews.hangzhou.com.cn/chengshi/content/2025-07/17/content_9040801_0.htm",
+      "expectedText": [
+        "缴费",
+        "缴存",
+        "个人所得税",
+        "专项附加扣除",
+        "股权激励"
+      ],
+      "downloads": [
+        {
+          "url": "https://hznews.hangzhou.com.cn/chengshi/content/2025-07/17/content_9040801_0.htm",
+          "kind": "official-release-republication"
+        }
+      ],
+      "attempts": [
+        {
+          "url": "https://hznews.hangzhou.com.cn/chengshi/content/2025-07/17/content_9040801_0.htm",
+          "status": "downloaded"
+        }
+      ],
+      "status": "downloaded",
+      "file": "fund2025-fc26f90262fd.html",
+      "sha256": "fc26f90262fdcd1aac944c3d243d5d32734d04a23be7cd929eca8c3214032263",
+      "bytes": 25857,
+      "downloadedFrom": "https://hznews.hangzhou.com.cn/chengshi/content/2025-07/17/content_9040801_0.htm",
+      "finalUrl": "https://hznews.hangzhou.com.cn/chengshi/content/2025-07/17/content_9040801_0.htm",
+      "contentType": "text/html",
+      "sourceKind": "official-release-republication"
+    },
+    {
+      "id": "fund2026",
+      "name": "杭州公积金中心：2026 年度调整通知（杭公积金〔2026〕21号）",
+      "officialUrl": "https://gjj.hangzhou.gov.cn/col/col1229468386/art/2026/art_09cee14331fb44f2967fca0b8ac2ce27.html",
+      "expectedText": [
+        "缴费",
+        "缴存",
+        "个人所得税",
+        "专项附加扣除",
+        "股权激励"
+      ],
+      "downloads": [
+        {
+          "url": "https://gjj.hangzhou.gov.cn/col/col1229468386/art/2026/art_09cee14331fb44f2967fca0b8ac2ce27.html",
+          "kind": "official"
+        },
+        {
+          "url": "https://hznews.hangzhou.com.cn/jingji/content/2026-07/25/content_9263759.htm",
+          "kind": "republication"
+        }
+      ],
+      "attempts": [
+        {
+          "url": "https://gjj.hangzhou.gov.cn/col/col1229468386/art/2026/art_09cee14331fb44f2967fca0b8ac2ce27.html",
+          "status": "failed",
+          "error": "未找到政策正文关键词，可能是拦截页或空壳页面"
+        },
+        {
+          "url": "https://hznews.hangzhou.com.cn/jingji/content/2026-07/25/content_9263759.htm",
+          "status": "downloaded"
+        }
+      ],
+      "status": "downloaded",
+      "file": "fund2026-0c34579ce686.html",
+      "sha256": "0c34579ce686c037d1e0e084c93e811af5e99b55b2b7397411d40285fe84496c",
+      "bytes": 21719,
+      "downloadedFrom": "https://hznews.hangzhou.com.cn/jingji/content/2026-07/25/content_9263759.htm",
+      "finalUrl": "https://hznews.hangzhou.com.cn/jingji/content/2026-07/25/content_9263759.htm",
+      "contentType": "text/html",
+      "sourceKind": "republication"
+    },
+    {
+      "id": "minimumWage",
+      "name": "杭州市政府：2026 年市区最低工资标准",
+      "officialUrl": "https://zfgb.hangzhou.gov.cn/10/102220263/t113220263024/530202.shtml",
+      "expectedText": [
+        "缴费",
+        "缴存",
+        "个人所得税",
+        "专项附加扣除",
+        "股权激励"
+      ],
+      "downloads": [
+        {
+          "url": "https://zfgb.hangzhou.gov.cn/10/102220263/t113220263024/530202.shtml",
+          "kind": "official"
+        },
+        {
+          "url": "https://zfgb.hangzhou.gov.cn/upload/default/bigfile/2026/02/13/20260213_76f3d148bb5c51522bbd025bc872b948.pdf",
+          "kind": "official",
+          "format": "pdf"
+        }
+      ],
+      "attempts": [
+        {
+          "url": "https://zfgb.hangzhou.gov.cn/10/102220263/t113220263024/530202.shtml",
+          "status": "failed",
+          "error": "未找到政策正文关键词，可能是拦截页或空壳页面"
+        },
+        {
+          "url": "https://zfgb.hangzhou.gov.cn/10/102220263/t113220263024/530202.shtml",
+          "status": "failed",
+          "error": "未找到政策正文关键词，可能是拦截页或空壳页面"
+        },
+        {
+          "url": "https://zfgb.hangzhou.gov.cn/upload/default/bigfile/2026/02/13/20260213_76f3d148bb5c51522bbd025bc872b948.pdf",
+          "status": "downloaded"
+        }
+      ],
+      "status": "downloaded",
+      "file": "minimumWage-32bd758a3eb6.pdf",
+      "sha256": "32bd758a3eb6290d75f5cc10ff337dfee292ad900f4ad0ca56f7079be0440a31",
+      "bytes": 69778,
+      "downloadedFrom": "https://zfgb.hangzhou.gov.cn/upload/default/bigfile/2026/02/13/20260213_76f3d148bb5c51522bbd025bc872b948.pdf",
+      "finalUrl": "https://zfgb.hangzhou.gov.cn/upload/default/bigfile/2026/02/13/20260213_76f3d148bb5c51522bbd025bc872b948.pdf",
+      "contentType": "application/pdf",
+      "sourceKind": "official"
+    },
+    {
+      "id": "fundMinimum",
+      "name": "杭州发布：2026 年公积金最低基数与新增职工补缴说明（浙江在线转载）",
+      "officialUrl": "https://zzhz.zjol.com.cn/hz/202603/t20260323_31567707.shtml",
+      "expectedText": [
+        "缴费",
+        "缴存",
+        "个人所得税",
+        "专项附加扣除",
+        "股权激励"
+      ],
+      "downloads": [
+        {
+          "url": "https://zzhz.zjol.com.cn/hz/202603/t20260323_31567707.shtml",
+          "kind": "official-release-republication"
+        }
+      ],
+      "attempts": [
+        {
+          "url": "https://zzhz.zjol.com.cn/hz/202603/t20260323_31567707.shtml",
+          "status": "downloaded"
+        }
+      ],
+      "status": "downloaded",
+      "file": "fundMinimum-b1757a447c86.html",
+      "sha256": "b1757a447c861a671971cc3693cb42fd1ae4ae3ee799e949e0810128f6918dde",
+      "bytes": 27290,
+      "downloadedFrom": "https://zzhz.zjol.com.cn/hz/202603/t20260323_31567707.shtml",
+      "finalUrl": "https://zzhz.zjol.com.cn/hz/202603/t20260323_31567707.shtml",
+      "contentType": "text/html",
+      "sourceKind": "official-release-republication"
+    },
+    {
+      "id": "fundRounding",
+      "name": "杭州市政府公报：公积金个人与单位缴存额分别四舍五入到元",
+      "officialUrl": "https://zfgb.hangzhou.gov.cn/15/105220253/t131220253054/524731.shtml",
+      "expectedText": [
+        "缴费",
+        "缴存",
+        "个人所得税",
+        "专项附加扣除",
+        "股权激励"
+      ],
+      "downloads": [
+        {
+          "url": "https://zfgb.hangzhou.gov.cn/15/105220253/t131220253054/524731.shtml",
+          "kind": "official"
+        }
+      ],
+      "attempts": [
+        {
+          "url": "https://zfgb.hangzhou.gov.cn/15/105220253/t131220253054/524731.shtml",
+          "status": "downloaded"
+        }
+      ],
+      "status": "downloaded",
+      "file": "fundRounding-f82028844aec.html",
+      "sha256": "f82028844aec95d5fcb6560079763af550d1814038f37a5126bbf391af652afd",
+      "bytes": 23941,
+      "downloadedFrom": "https://zfgb.hangzhou.gov.cn/15/105220253/t131220253054/524731.shtml",
+      "finalUrl": "https://zfgb.hangzhou.gov.cn/15/105220253/t131220253054/524731.shtml",
+      "contentType": "text/html",
+      "sourceKind": "official"
+    },
+    {
+      "id": "guangdongPension2026",
+      "name": "广东省税务局：2026 养老基数（粤人社发〔2026〕24号）",
+      "officialUrl": "https://guangdong.chinatax.gov.cn/gdsw/mmsw_gkwj/2026-10/13/content_87b090a21cbb45a3b8adb477f596793a.shtml",
+      "expectedText": [
+        "缴费",
+        "缴存",
+        "个人所得税",
+        "专项附加扣除",
+        "股权激励"
+      ],
+      "downloads": [
+        {
+          "url": "https://guangdong.chinatax.gov.cn/gdsw/mmsw_gkwj/2026-10/13/content_87b090a21cbb45a3b8adb477f596793a.shtml",
+          "kind": "official"
+        }
+      ],
+      "attempts": [
+        {
+          "url": "https://guangdong.chinatax.gov.cn/gdsw/mmsw_gkwj/2026-10/13/content_87b090a21cbb45a3b8adb477f596793a.shtml",
+          "status": "downloaded"
+        }
+      ],
+      "status": "downloaded",
+      "file": "guangdongPension2026-399016dc9e36.html",
+      "sha256": "399016dc9e368ae1c4e0692f71dc350ddf576cc099a925cf08e1260e0ca5cfc3",
+      "bytes": 28193,
+      "downloadedFrom": "https://guangdong.chinatax.gov.cn/gdsw/mmsw_gkwj/2026-10/13/content_87b090a21cbb45a3b8adb477f596793a.shtml",
+      "finalUrl": "https://guangdong.chinatax.gov.cn/gdsw/mmsw_gkwj/2026-10/13/content_87b090a21cbb45a3b8adb477f596793a.shtml",
+      "contentType": "text/html; charset=utf-8",
+      "sourceKind": "official"
+    },
+    {
+      "id": "tax",
+      "name": "国家税务总局：累计预扣法与综合所得税率表",
+      "officialUrl": "https://guangdong.chinatax.gov.cn/gdsw/stsw_zsfwpt_zczy_sszy/2024-04/22/744540c3bf1046e3a8e6f332877b2650/files/218a5a30f56e4a16ad4bbae64449d626.pdf",
+      "expectedText": [
+        "缴费",
+        "缴存",
+        "个人所得税",
+        "专项附加扣除",
+        "股权激励"
+      ],
+      "downloads": [
+        {
+          "url": "https://guangdong.chinatax.gov.cn/gdsw/stsw_zsfwpt_zczy_sszy/2024-04/22/744540c3bf1046e3a8e6f332877b2650/files/218a5a30f56e4a16ad4bbae64449d626.pdf",
+          "kind": "official",
+          "format": "pdf"
+        }
+      ],
+      "attempts": [
+        {
+          "url": "https://guangdong.chinatax.gov.cn/gdsw/stsw_zsfwpt_zczy_sszy/2024-04/22/744540c3bf1046e3a8e6f332877b2650/files/218a5a30f56e4a16ad4bbae64449d626.pdf",
+          "status": "downloaded"
+        }
+      ],
+      "status": "downloaded",
+      "file": "tax-74ae958fc6c8.pdf",
+      "sha256": "74ae958fc6c8b75d35e114616b2aa02eb695ef7f53e028dbed546903829ee570",
+      "bytes": 3802022,
+      "downloadedFrom": "https://guangdong.chinatax.gov.cn/gdsw/stsw_zsfwpt_zczy_sszy/2024-04/22/744540c3bf1046e3a8e6f332877b2650/files/218a5a30f56e4a16ad4bbae64449d626.pdf",
+      "finalUrl": "https://guangdong.chinatax.gov.cn/gdsw/stsw_zsfwpt_zczy_sszy/2024-04/22/744540c3bf1046e3a8e6f332877b2650/files/218a5a30f56e4a16ad4bbae64449d626.pdf",
+      "contentType": "application/pdf",
+      "sourceKind": "official"
+    },
+    {
+      "id": "bonus",
+      "name": "财政部 税务总局：全年一次性奖金政策延续至 2027 年末",
+      "officialUrl": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5211524/content.html",
+      "expectedText": [
+        "缴费",
+        "缴存",
+        "个人所得税",
+        "专项附加扣除",
+        "股权激励"
+      ],
+      "downloads": [
+        {
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5211524/content.html",
+          "kind": "official"
+        }
+      ],
+      "attempts": [
+        {
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5211524/content.html",
+          "status": "downloaded"
+        }
+      ],
+      "status": "downloaded",
+      "file": "bonus-45df3e077f0e.html",
+      "sha256": "45df3e077f0e631714ff67ae2bff34503724c029e6930a40c21c807327c071db",
+      "bytes": 38737,
+      "downloadedFrom": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5211524/content.html",
+      "finalUrl": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5211524/content.html",
+      "contentType": "text/html",
+      "sourceKind": "official"
+    },
+    {
+      "id": "specialDeduction",
+      "name": "国家税务总局：个人所得税专项附加扣除标准",
+      "officialUrl": "https://www.chinatax.gov.cn/chinatax/n810356/n3255681/c5214546/content.html",
+      "expectedText": [
+        "缴费",
+        "缴存",
+        "个人所得税",
+        "专项附加扣除",
+        "股权激励"
+      ],
+      "downloads": [
+        {
+          "url": "https://www.chinatax.gov.cn/chinatax/n810356/n3255681/c5214546/content.html",
+          "kind": "official"
+        }
+      ],
+      "attempts": [
+        {
+          "url": "https://www.chinatax.gov.cn/chinatax/n810356/n3255681/c5214546/content.html",
+          "status": "downloaded"
+        }
+      ],
+      "status": "downloaded",
+      "file": "specialDeduction-944466ad65cf.html",
+      "sha256": "944466ad65cf9ebf0e8cf4a955de48dea2667907a09b280c28f0e745357f7f72",
+      "bytes": 26744,
+      "downloadedFrom": "https://www.chinatax.gov.cn/chinatax/n810356/n3255681/c5214546/content.html",
+      "finalUrl": "https://www.chinatax.gov.cn/chinatax/n810356/n3255681/c5214546/content.html",
+      "contentType": "text/html",
+      "sourceKind": "official"
+    },
+    {
+      "id": "equity",
+      "name": "财政部、税务总局：上市公司股权激励单独计税政策延续至 2027 年底",
+      "officialUrl": "https://www.mof.gov.cn/jrttts/202308/t20230822_3903654.htm",
+      "expectedText": [
+        "缴费",
+        "缴存",
+        "个人所得税",
+        "专项附加扣除",
+        "股权激励"
+      ],
+      "downloads": [
+        {
+          "url": "https://www.mof.gov.cn/jrttts/202308/t20230822_3903654.htm",
+          "kind": "official"
+        }
+      ],
+      "attempts": [
+        {
+          "url": "https://www.mof.gov.cn/jrttts/202308/t20230822_3903654.htm",
+          "status": "downloaded"
+        }
+      ],
+      "status": "downloaded",
+      "file": "equity-0dd48d190857.html",
+      "sha256": "0dd48d190857ff57614d4e93317284e3224590264734454b607bcd543b671a71",
+      "bytes": 23094,
+      "downloadedFrom": "https://www.mof.gov.cn/jrttts/202308/t20230822_3903654.htm",
+      "finalUrl": "https://www.mof.gov.cn/jrttts/202308/t20230822_3903654.htm",
+      "contentType": "text/html",
+      "sourceKind": "official"
+    },
+    {
+      "id": "socialBasePdf",
+      "name": "浙人社发〔2026〕52号 PDF 转载原件",
+      "officialUrl": "https://rlsbt.zj.gov.cn/col/col1229506773/art/2026/art_2b4555c11a034b9e874038cbff2f84fb.html",
+      "expectedText": [],
+      "downloads": [
+        {
+          "url": "https://public.ciicbj.cn/hrlib/kb/template/2026/10/09/01m4f3x8d1rbe2t0tsmrmatp6e.pdf",
+          "kind": "republication-pdf",
+          "format": "pdf"
+        }
+      ],
+      "attempts": [
+        {
+          "url": "https://public.ciicbj.cn/hrlib/kb/template/2026/10/09/01m4f3x8d1rbe2t0tsmrmatp6e.pdf",
+          "status": "downloaded"
+        }
+      ],
+      "status": "downloaded",
+      "file": "socialBasePdf-e215109b99c2.pdf",
+      "sha256": "e215109b99c2ad75bef9790f8d4f764f20df306aacd06a0d5ee1b164da729002",
+      "bytes": 92956,
+      "downloadedFrom": "https://public.ciicbj.cn/hrlib/kb/template/2026/10/09/01m4f3x8d1rbe2t0tsmrmatp6e.pdf",
+      "finalUrl": "https://public.ciicbj.cn/hrlib/kb/template/2026/10/09/01m4f3x8d1rbe2t0tsmrmatp6e.pdf",
+      "contentType": "application/pdf",
+      "sourceKind": "republication-pdf"
+    },
+    {
+      "id": "fund2025Pdf",
+      "name": "杭公积金〔2025〕21号 PDF 转载原件",
+      "officialUrl": "https://hznews.hangzhou.com.cn/chengshi/content/2025-07/17/content_9040801_0.htm",
+      "expectedText": [],
+      "downloads": [
+        {
+          "url": "https://file.m12333.cn/upfile/download/2f0d8a29-c71b-21c8-4378-fb736b87716a.pdf",
+          "kind": "republication-pdf",
+          "format": "pdf"
+        }
+      ],
+      "attempts": [
+        {
+          "url": "https://file.m12333.cn/upfile/download/2f0d8a29-c71b-21c8-4378-fb736b87716a.pdf",
+          "status": "downloaded"
+        }
+      ],
+      "status": "downloaded",
+      "file": "fund2025Pdf-3108a38530d8.pdf",
+      "sha256": "3108a38530d8567286694b70d7f22e96b11740bc28bfdb5d0c716dcdcc62bb9b",
+      "bytes": 1249565,
+      "downloadedFrom": "https://file.m12333.cn/upfile/download/2f0d8a29-c71b-21c8-4378-fb736b87716a.pdf",
+      "finalUrl": "https://file.m12333.cn/upfile/download/2f0d8a29-c71b-21c8-4378-fb736b87716a.pdf",
+      "contentType": "application/pdf",
+      "sourceKind": "republication-pdf"
+    },
+    {
+      "id": "fund2026Pdf",
+      "name": "杭公积金〔2026〕21号 PDF 转载原件",
+      "officialUrl": "https://gjj.hangzhou.gov.cn/col/col1229468386/art/2026/art_09cee14331fb44f2967fca0b8ac2ce27.html",
+      "expectedText": [],
+      "downloads": [
+        {
+          "url": "https://public.ciicbj.cn/hrlib/kb/template/2026/08/25/01m0w77npce3bnvjfgajagyhw8.pdf",
+          "kind": "republication-pdf",
+          "format": "pdf"
+        }
+      ],
+      "attempts": [
+        {
+          "url": "https://public.ciicbj.cn/hrlib/kb/template/2026/08/25/01m0w77npce3bnvjfgajagyhw8.pdf",
+          "status": "downloaded"
+        }
+      ],
+      "status": "downloaded",
+      "file": "fund2026Pdf-23b550faf2d7.pdf",
+      "sha256": "23b550faf2d7085ee0dcba27a6ea7514bf61fc6be7193e4227c1f4288cda0440",
+      "bytes": 1117651,
+      "downloadedFrom": "https://public.ciicbj.cn/hrlib/kb/template/2026/08/25/01m0w77npce3bnvjfgajagyhw8.pdf",
+      "finalUrl": "https://public.ciicbj.cn/hrlib/kb/template/2026/08/25/01m0w77npce3bnvjfgajagyhw8.pdf",
+      "contentType": "application/pdf",
+      "sourceKind": "republication-pdf"
+    },
+    {
+      "id": "guangdongPensionPdf",
+      "name": "粤人社发〔2026〕24号 PDF 官方原件",
+      "officialUrl": "https://guangdong.chinatax.gov.cn/gdsw/mmsw_gkwj/2026-10/13/content_87b090a21cbb45a3b8adb477f596793a.shtml",
+      "expectedText": [],
+      "downloads": [
+        {
+          "url": "https://guangdong.chinatax.gov.cn/gdsw/mmsw_gkwj/2026-10/13/87b090a21cbb45a3b8adb477f596793a/files/9999a4a6482849e0853a7653d1c9cafc.pdf",
+          "kind": "official",
+          "format": "pdf"
+        }
+      ],
+      "attempts": [
+        {
+          "url": "https://guangdong.chinatax.gov.cn/gdsw/mmsw_gkwj/2026-10/13/87b090a21cbb45a3b8adb477f596793a/files/9999a4a6482849e0853a7653d1c9cafc.pdf",
+          "status": "downloaded"
+        }
+      ],
+      "status": "downloaded",
+      "file": "guangdongPensionPdf-f57c25a2da13.pdf",
+      "sha256": "f57c25a2da13d519a6b3d583d89230f1ce845cd5163a258996248e2db97a6906",
+      "bytes": 1218270,
+      "downloadedFrom": "https://guangdong.chinatax.gov.cn/gdsw/mmsw_gkwj/2026-10/13/87b090a21cbb45a3b8adb477f596793a/files/9999a4a6482849e0853a7653d1c9cafc.pdf",
+      "finalUrl": "https://guangdong.chinatax.gov.cn/gdsw/mmsw_gkwj/2026-10/13/87b090a21cbb45a3b8adb477f596793a/files/9999a4a6482849e0853a7653d1c9cafc.pdf",
+      "contentType": "application/pdf",
+      "sourceKind": "official"
+    }
+  ]
+}

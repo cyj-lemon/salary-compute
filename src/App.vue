@@ -1,5 +1,8 @@
 <script setup>
-import { computed, reactive, ref, toRaw, watch } from 'vue'
+import { computed, nextTick, reactive, ref, toRaw, watch } from 'vue'
+import MonthCalculationDetail from './components/MonthCalculationDetail.vue'
+import MobileMonthlyLedger from './components/MobileMonthlyLedger.vue'
+import { formatMoney, formatCompact, formatPercent, formatRate } from './utils/formatters.js'
 import {
   Calculator,
   Check,
@@ -11,7 +14,8 @@ import {
   Landmark,
   Settings2,
 } from 'lucide-vue-next'
-import { CITY_META, DATA_UPDATED_AT } from './config/cityRules.js'
+import { CITY_META, DATA_UPDATED_AT, POLICY_REVIEW_NOTES } from './config/cityRules.js'
+import { HANGZHOU_POLICY_NOTES, HANGZHOU_POLICY_SOURCES } from './config/hangzhouPolicySources.js'
 import {
   HOUSING_FUND_DEFAULT_RATES,
   HOUSING_FUND_RATE_LIMITS,
@@ -81,6 +85,7 @@ const deductionsOpen = ref(false)
 const activeTab = ref('details')
 const expandedMonth = ref(null)
 const justCalculated = ref(false)
+const summaryPanel = ref(null)
 
 function createCalculationInput() {
   const cleanInput = structuredClone(toRaw(form))
@@ -109,34 +114,29 @@ watch(
   },
 )
 
-function runCalculation() {
+async function runCalculation() {
   const cleanInput = createCalculationInput()
   calculationInput.value = cleanInput
   result.value = calculateIncome(cleanInput)
   justCalculated.value = true
   window.setTimeout(() => (justCalculated.value = false), 700)
+  if (window.matchMedia('(max-width: 1023px)').matches) {
+    await nextTick()
+    summaryPanel.value?.scrollIntoView({
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+      block: 'start',
+    })
+  }
 }
 
 function toggleMonth(month) {
   expandedMonth.value = expandedMonth.value === month ? null : month
 }
 
-const money = new Intl.NumberFormat('zh-CN', {
-  style: 'currency',
-  currency: 'CNY',
-  minimumFractionDigits: 2,
-  maximumFractionDigits: 2,
-})
-const compactMoney = new Intl.NumberFormat('zh-CN', {
-  style: 'currency',
-  currency: 'CNY',
-  maximumFractionDigits: 0,
-})
-
-const formatMoney = (value) => money.format(Number(value || 0))
-const formatCompact = (value) => compactMoney.format(Number(value || 0))
-const formatPercent = (value) => `${(Number(value || 0) * 100).toFixed(1)}%`
-const formatRate = (value) => `${(Number(value || 0) * 100).toFixed(2).replace(/\.00$/, '')}%`
+function selectTab(tab, event) {
+  activeTab.value = tab
+  event.currentTarget.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' })
+}
 
 const recommendedName = computed(() =>
   result.value.bonus.recommended === 'separate' ? '年终奖单独计税' : '年终奖并入综合所得',
@@ -231,12 +231,25 @@ const policySources = computed(() => {
   Object.values(SOCIAL_INSURANCE_RULES[city]).forEach((rules) => {
     rules.forEach((rule) => sources.push(rule.source, rule.rateSource, rule.upperLimitSource))
   })
-  HOUSING_FUND_RULES[city].forEach((rule) => sources.push(rule.source, rule.newEmployeeSource))
+  HOUSING_FUND_RULES[city].forEach((rule) => sources.push(rule.source, rule.newEmployeeSource, rule.roundingSource, rule.lowerLimitSource))
+  if (city === 'hangzhou') sources.push(...Object.values(HANGZHOU_POLICY_SOURCES))
   sources.push(...ADDITIONAL_INCOME_RULES[city].sources)
   return sources.filter(
     (item, index, array) => item && array.findIndex((candidate) => candidate?.url === item.url) === index,
   )
 })
+
+const provisionalNotes = computed(() => [...new Set(result.value.months.flatMap((month) => [
+  ...month.social.items.map((item) => item.policy), month.fund.policy,
+]).filter((policy) => policy.provisional).map((policy) => policy.provisionalReason ||
+  '广东失业保险费率尚缺 2026 年省级延续文件，暂沿用个人 0.2%、单位 0.8%；详见政策依据。'))])
+
+const policyTimeline = computed(() => result.value.months.filter((month, index, months) => {
+  const signature = (item) => JSON.stringify([
+    item.social.items.map((insurance) => insurance.policy), item.fund.policy,
+  ])
+  return index === 0 || signature(month) !== signature(months[index - 1])
+}))
 
 const tabs = [
   { id: 'details', label: '月度明细' },
@@ -260,13 +273,13 @@ const tabs = [
       </div>
       <div class="policy-stamp">
         <span class="status-dot"></span>
-        政策数据更新于 {{ DATA_UPDATED_AT }}
+        政策资料更新于 {{ DATA_UPDATED_AT }}
       </div>
     </header>
 
     <main>
       <section class="calculator-layout" aria-label="收入计算器">
-        <aside class="input-panel">
+        <aside id="income-input" class="input-panel">
           <div class="panel-heading">
             <div>
               <span class="step-label">01 / INPUT</span>
@@ -289,6 +302,7 @@ const tabs = [
                 <span>{{ CITY_META[city].short }}</span>{{ CITY_META[city].name }}
               </button>
             </div>
+            <p v-if="form.city === 'hangzhou'" class="form-hint city-scope-note">按杭州市区单位职工口径计算</p>
           </div>
 
           <div class="field-row">
@@ -296,7 +310,7 @@ const tabs = [
               <label for="salary">月薪</label>
               <div class="amount-input">
                 <span>¥</span>
-                <input id="salary" v-model.number="form.salary" type="number" min="0" step="500" />
+                <input id="salary" v-model.number="form.salary" type="number" inputmode="decimal" min="0" step="500" />
                 <small>元/月</small>
               </div>
             </div>
@@ -304,7 +318,7 @@ const tabs = [
               <label for="bonus">年终奖</label>
               <div class="amount-input">
                 <span>¥</span>
-                <input id="bonus" v-model.number="form.bonus" type="number" min="0" step="1000" />
+                <input id="bonus" v-model.number="form.bonus" type="number" inputmode="decimal" min="0" step="1000" />
                 <small>元</small>
               </div>
             </div>
@@ -320,7 +334,7 @@ const tabs = [
                 <span>每月金额</span>
                 <div class="amount-input compact">
                   <span>¥</span>
-                  <input id="housing-allowance" v-model.number="form.housingAllowance" type="number" min="0" step="100" />
+                  <input id="housing-allowance" v-model.number="form.housingAllowance" type="number" inputmode="decimal" min="0" step="100" />
                   <small>元/月</small>
                 </div>
               </label>
@@ -336,7 +350,7 @@ const tabs = [
                   <span>签字费总额</span>
                   <div class="amount-input compact">
                     <span>¥</span>
-                    <input id="signing-bonus" v-model.number="form.signingBonus" type="number" min="0" step="1000" />
+                    <input id="signing-bonus" v-model.number="form.signingBonus" type="number" inputmode="decimal" min="0" step="1000" />
                     <small>元</small>
                   </div>
                 </label>
@@ -365,7 +379,7 @@ const tabs = [
                 <span>年度归属计税价值</span>
                 <div class="amount-input compact">
                   <span>¥</span>
-                  <input id="equity-incentive" v-model.number="form.equityIncentiveAmount" type="number" min="0" step="1000" />
+                  <input id="equity-incentive" v-model.number="form.equityIncentiveAmount" type="number" inputmode="decimal" min="0" step="1000" />
                   <small>元/年</small>
                 </div>
               </label>
@@ -386,7 +400,7 @@ const tabs = [
                 <small>按 {{ CITY_META[form.city].name }} 政策自动计算</small>
               </div>
             </div>
-            <button type="button" class="icon-text-button" @click="advancedOpen = !advancedOpen">
+            <button type="button" class="icon-text-button" :aria-expanded="advancedOpen" aria-controls="advanced-settings" @click="advancedOpen = !advancedOpen">
               <Settings2 :size="16" />自定义
               <ChevronDown :size="15" :class="{ rotated: advancedOpen }" />
             </button>
@@ -399,12 +413,12 @@ const tabs = [
             <small>个人 5% + 公司 5%，与基本公积金使用同一基数</small>
           </label>
 
-          <div v-if="advancedOpen" class="expand-area">
+          <div v-if="advancedOpen" id="advanced-settings" class="expand-area">
             <p class="form-hint">留空时按本市工资总额口径估算月均基数，并自动应用各项上下限；已申报基数请直接填写。</p>
             <div class="base-grid">
               <label v-for="[key, label] in insuranceFields" :key="key">
                 <span>{{ label }}</span>
-                <input v-model.number="form.customBases[key]" type="number" min="0" placeholder="自动估算" />
+                <input v-model.number="form.customBases[key]" type="number" inputmode="decimal" min="0" placeholder="自动估算" />
               </label>
             </div>
             <label class="range-field">
@@ -437,7 +451,7 @@ const tabs = [
             </div>
             <label class="simple-field">
               <span>其他依法确定的扣除</span>
-              <div><input v-model.number="form.otherDeduction" type="number" min="0" /><small>元/月</small></div>
+              <div><input v-model.number="form.otherDeduction" type="number" inputmode="decimal" min="0" /><small>元/月</small></div>
             </label>
           </div>
 
@@ -449,20 +463,20 @@ const tabs = [
                 <small>当前 {{ formatMoney(result.special.monthly) }} / 月</small>
               </div>
             </div>
-            <button type="button" class="icon-text-button" @click="deductionsOpen = !deductionsOpen">
+            <button type="button" class="icon-text-button" :aria-expanded="deductionsOpen" aria-controls="deduction-settings" @click="deductionsOpen = !deductionsOpen">
               设置<ChevronDown :size="15" :class="{ rotated: deductionsOpen }" />
             </button>
           </div>
 
-          <div v-if="deductionsOpen" class="expand-area deduction-form">
+          <div v-if="deductionsOpen" id="deduction-settings" class="expand-area deduction-form">
             <div class="counter-row">
-              <label>3 岁以下婴幼儿</label>
-              <input v-model.number="form.deductions.infantCount" type="number" min="0" max="10" />
+              <label for="infant-count">3 岁以下婴幼儿</label>
+              <input id="infant-count" v-model.number="form.deductions.infantCount" type="number" inputmode="numeric" min="0" max="10" />
               <span>名</span>
             </div>
             <div class="counter-row">
-              <label>接受教育子女</label>
-              <input v-model.number="form.deductions.childCount" type="number" min="0" max="10" />
+              <label for="child-count">接受教育子女</label>
+              <input id="child-count" v-model.number="form.deductions.childCount" type="number" inputmode="numeric" min="0" max="10" />
               <span>名</span>
             </div>
             <label class="check-row">
@@ -511,7 +525,7 @@ const tabs = [
           </button>
         </aside>
 
-        <section class="summary-panel" :class="{ pulse: justCalculated }">
+        <section ref="summaryPanel" class="summary-panel" :class="{ pulse: justCalculated }" aria-label="计算结果">
           <div class="summary-head">
             <div>
               <span class="step-label light">02 / RESULT</span>
@@ -521,6 +535,7 @@ const tabs = [
                 <span class="plan-badge"><Check :size="14" />已采用：{{ recommendedName }}</span>
                 <span>工资性现金 + 双边公积金 + 税后年终奖<span v-if="result.summary.annualEquityGross > 0"> + 税后股权</span></span>
               </div>
+              <a class="mobile-edit-link" href="#income-input">修改收入信息</a>
             </div>
             <div class="average-block">
               <span>最终所得月均</span>
@@ -588,7 +603,7 @@ const tabs = [
 
           <div v-if="result.hasProvisionalPolicy" class="policy-warning">
             <CircleAlert :size="17" />
-            <span>当前城市有尚未发布新年度标准的项目，已沿用最近有效官方参数，结果适合测算参考。</span>
+            <span>{{ provisionalNotes.join(' ') }}</span>
           </div>
         </section>
       </section>
@@ -601,16 +616,17 @@ const tabs = [
             type="button"
             :class="{ active: activeTab === tab.id }"
             :aria-pressed="activeTab === tab.id"
-            @click="activeTab = tab.id"
+            @click="selectTab(tab.id, $event)"
           >{{ tab.label }}</button>
         </nav>
 
         <div v-if="activeTab === 'details'" class="tab-content table-view">
           <div class="section-heading">
             <div><span class="step-label">MONTHLY LEDGER</span><h2>2026 年月度工资明细</h2></div>
-            <p>工资性收入按累计预扣法计税；年终奖和股权激励的年度计税明细位于表格下方。</p>
+            <p>工资性收入按累计预扣法计税；展开月份可查看计算过程，年终奖和股权明细位于月度明细下方。</p>
           </div>
-          <div class="data-table-wrap">
+          <MobileMonthlyLedger :months="result.months" :summary="result.summary" :expanded-month="expandedMonth" @toggle="toggleMonth" />
+          <div class="data-table-wrap" tabindex="0" role="region" aria-label="月度工资明细表，可横向滚动">
             <table class="data-table">
               <thead>
                 <tr>
@@ -620,7 +636,7 @@ const tabs = [
               <tbody>
                 <template v-for="month in result.months" :key="month.month">
                   <tr class="data-row" :class="{ expanded: expandedMonth === month.month }" @click="toggleMonth(month.month)">
-                    <td><button type="button" class="row-toggle" :aria-label="`展开 ${month.month} 月计算过程`" :aria-expanded="expandedMonth === month.month" @click.stop="toggleMonth(month.month)"><ChevronDown v-if="expandedMonth === month.month" :size="15" /><ChevronRight v-else :size="15" /></button></td>
+                    <td><button type="button" class="row-toggle" :aria-label="`${expandedMonth === month.month ? '收起' : '展开'} ${month.month} 月计算过程`" :aria-expanded="expandedMonth === month.month" @click.stop="toggleMonth(month.month)"><ChevronDown v-if="expandedMonth === month.month" :size="15" /><ChevronRight v-else :size="15" /></button></td>
                     <td><strong>{{ month.month }} 月</strong></td>
                     <td>{{ formatMoney(month.grossSalary) }}</td>
                     <td>{{ formatMoney(month.social.items.find((item) => item.key === 'pension').employeeAmount) }}</td>
@@ -635,36 +651,13 @@ const tabs = [
                   </tr>
                   <tr v-if="expandedMonth === month.month" class="detail-row">
                     <td colspan="12">
-                      <div class="calculation-detail">
-                        <div class="formula-block">
-                          <span>累计应纳税所得额</span>
-                          <strong>{{ formatMoney(month.cumulativeTaxable) }}</strong>
-                          <p>{{ formatCompact(month.cumulativeIncome) }} 累计收入 − {{ formatCompact(month.cumulativeBasicDeduction) }} 基本减除 − {{ formatCompact(month.cumulativeSocial + month.cumulativeFund) }} 专项扣除 − {{ formatCompact(month.cumulativeSpecial + month.cumulativeOther) }} 其他扣除</p>
-                          <p class="income-formula">当月：{{ formatCompact(month.baseSalary) }} 基础工资<span v-if="month.housingAllowance"> + {{ formatCompact(month.housingAllowance) }} 房补</span><span v-if="month.signingBonus"> + {{ formatCompact(month.signingBonus) }} 签字费</span></p>
-                        </div>
-                        <dl>
-                          <div><dt>累计收入</dt><dd>{{ formatMoney(month.cumulativeIncome) }}</dd></div>
-                          <div><dt>累计基本减除</dt><dd>{{ formatMoney(month.cumulativeBasicDeduction) }}</dd></div>
-                          <div><dt>累计专项扣除</dt><dd>{{ formatMoney(month.cumulativeSocial + month.cumulativeFund) }}</dd></div>
-                          <div><dt>累计附加扣除</dt><dd>{{ formatMoney(month.cumulativeSpecial) }}</dd></div>
-                          <div><dt>适用税率</dt><dd>{{ formatRate(month.taxRate) }}</dd></div>
-                          <div><dt>速算扣除数</dt><dd>{{ formatMoney(month.quickDeduction) }}</dd></div>
-                          <div><dt>累计应缴税额</dt><dd>{{ formatMoney(month.cumulativeTax) }}</dd></div>
-                          <div><dt>前期已缴税额</dt><dd>{{ formatMoney(month.previousPaidTax) }}</dd></div>
-                        </dl>
-                        <div class="base-detail">
-                          <span>当月实际缴费基数</span>
-                          <p v-for="item in month.social.items" :key="item.key">{{ item.label }} {{ formatCompact(item.actualBase) }} <small>个人 {{ formatRate(item.employeeRate) }}</small></p>
-                          <p>基本公积金 {{ formatCompact(month.fund.actualBase) }} <small>个人 {{ formatRate(month.fund.employeeRate) }} + 公司 {{ formatRate(month.fund.employerRate) }}</small></p>
-                          <p v-if="month.fund.supplementaryEmployeeRate > 0">补充公积金 {{ formatCompact(month.fund.actualBase) }} <small>个人 {{ formatRate(month.fund.supplementaryEmployeeRate) }} + 公司 {{ formatRate(month.fund.supplementaryEmployerRate) }}</small></p>
-                        </div>
-                      </div>
+                      <MonthCalculationDetail :month="month" />
                     </td>
                   </tr>
                 </template>
               </tbody>
               <tfoot>
-                <tr><td></td><td>全年工资性收入</td><td>{{ formatMoney(result.summary.annualSalaryGross) }}</td><td colspan="4"></td><td>{{ formatMoney(result.summary.annualSocial) }}</td><td></td><td>{{ formatMoney(result.summary.regularTax) }}</td><td>{{ formatMoney(result.summary.annualSalaryTakeHome) }}</td><td>{{ formatMoney(result.summary.annualSalaryTakeHome + result.summary.annualTotalFund) }}</td></tr>
+                <tr><td colspan="2">全年工资性收入</td><td>{{ formatMoney(result.summary.annualSalaryGross) }}</td><td colspan="4"></td><td>{{ formatMoney(result.summary.annualSocial) }}</td><td></td><td>{{ formatMoney(result.summary.regularTax) }}</td><td>{{ formatMoney(result.summary.annualSalaryTakeHome) }}</td><td>{{ formatMoney(result.summary.annualSalaryTakeHome + result.summary.annualTotalFund) }}</td></tr>
               </tfoot>
             </table>
           </div>
@@ -714,7 +707,7 @@ const tabs = [
                     <span class="gross-bar" :style="{ height: `${(month.grossSalary / maxMonthlyGross) * 100}%` }"></span>
                     <span class="net-bar" :style="{ height: `${(month.takeHome / maxMonthlyGross) * 100}%` }"></span>
                   </div>
-                  <small>{{ month.month }}月</small>
+                  <small :aria-label="`${month.month} 月`">{{ month.month }}</small>
                 </div>
               </div>
             </figure>
@@ -733,7 +726,7 @@ const tabs = [
                   class="tax-dot"
                 ><title>{{ month.month }} 月：{{ formatMoney(month.currentTax) }}</title></circle>
               </svg>
-              <div class="chart-axis"><span v-for="month in result.months" :key="month.month">{{ month.month }}月</span></div>
+              <div class="chart-axis"><span v-for="month in result.months" :key="month.month" :aria-label="`${month.month} 月`">{{ month.month }}</span></div>
             </figure>
           </div>
           <figure class="flow-chart">
@@ -773,7 +766,7 @@ const tabs = [
                 <polyline :points="bonusCurve.integrated" class="bonus-line integrated" />
               </svg>
               <div class="curve-axis"><span>¥0</span><span>{{ formatCompact(bonusCurve.maxBonus / 2) }}</span><span>{{ formatCompact(bonusCurve.maxBonus) }}</span></div>
-              <p>曲线用于观察临界区间；实际方案以左侧当前奖金金额的精确计算为准。</p>
+              <p>曲线用于观察临界区间；实际方案以当前奖金金额的精确计算为准。</p>
             </figure>
           </div>
         </div>
@@ -799,13 +792,16 @@ const tabs = [
         <div v-else class="tab-content policy-view">
           <div class="section-heading">
             <div><span class="step-label">POLICY BASIS</span><h2>{{ CITY_META[calculationInput.city].name }}政策依据</h2></div>
-            <p>计算年度 2026 · 数据核验日期 {{ DATA_UPDATED_AT }}</p>
+            <p>计算年度 2026 · {{ POLICY_REVIEW_NOTES[calculationInput.city] }}</p>
           </div>
+          <ul v-if="calculationInput.city === 'hangzhou'" class="city-policy-notes">
+            <li v-for="note in HANGZHOU_POLICY_NOTES" :key="note">{{ note }}</li>
+          </ul>
           <div class="policy-layout">
             <div class="timeline-block">
               <h3>政策时间轴</h3>
-              <div v-for="(month, index) in [result.months[0], result.months[6], result.months[8]]" :key="month.date" class="timeline-item">
-                <span>{{ index === 0 ? '1 月' : index === 1 ? '7 月' : '9 月' }}</span>
+              <div v-for="month in policyTimeline" :key="month.date" class="timeline-item">
+                <span>{{ month.month }} 月</span>
                 <div>
                   <strong>{{ month.date.slice(0, 7) }} 使用中的主要参数</strong>
                   <p>养老基数 {{ formatCompact(month.social.items.find((item) => item.key === 'pension').policy.lowerLimit) }} – {{ formatCompact(month.social.items.find((item) => item.key === 'pension').policy.upperLimit) }}；医保基数 {{ formatCompact(month.social.items.find((item) => item.key === 'medical').policy.lowerLimit) }} – {{ formatCompact(month.social.items.find((item) => item.key === 'medical').policy.upperLimit) }}</p>
@@ -814,15 +810,20 @@ const tabs = [
               </div>
             </div>
             <div class="source-list">
-              <h3>官方来源</h3>
-              <a v-for="source in policySources" :key="source.url" :href="source.url" target="_blank" rel="noreferrer">
-                <span>{{ source.name }}</span><ExternalLink :size="15" />
-              </a>
+              <h3>政策来源与转载</h3>
+              <template v-for="source in policySources" :key="source.url">
+                <a :href="source.url" target="_blank" rel="noreferrer">
+                  <span>{{ source.name }}</span><ExternalLink :size="15" />
+                </a>
+                <a v-if="source.mirrorUrl" :href="source.mirrorUrl" target="_blank" rel="noreferrer">
+                  <span>官网访问受限时查看转载：{{ source.name }}</span><ExternalLink :size="15" />
+                </a>
+              </template>
             </div>
           </div>
           <div class="method-note">
             <CircleAlert :size="19" />
-            <p><strong>测算口径说明</strong> 签字费在实际发放月份并入工资薪金累计预扣个税，本年度默认缴费基数不因这笔签字费上调；实际在缴基数以已申报值为准，可在高级设置填写。默认基数仍按月薪及当地应计入的房补估算。以后重新核定基数时，任职相关签字费可能按工资总额口径计入：北京、上海、广州的社保及四城公积金通常计入；深圳社保仅按月发放的部分可能计入。上海补充公积金为自愿参加，本工具默认按个人和公司各 5%、与基本公积金相同基数估算。股权部分按符合条件的上市公司激励单独计税；非上市公司递延纳税、转让所得及境外抵免不在本测算内。广东养老和失业的未决 2026 参数沿用最近有效值并标记为暂行；工伤单位费按二类行业 0.4% 估算，不影响个人到手。</p>
+            <p><strong>测算口径说明</strong> 签字费在实际发放月份并入工资薪金累计预扣个税，本年度默认缴费基数不因这笔签字费上调；实际在缴基数以已申报值为准，可在高级设置填写。默认基数仍按月薪及当地应计入的房补估算。以后重新核定基数时，任职相关签字费可能按工资总额口径计入：北京、上海、广州、杭州的社保及五城公积金通常计入；深圳社保仅按月发放的部分可能计入。上海补充公积金为自愿参加，本工具默认按个人和公司各 5%、与基本公积金相同基数估算。股权部分按符合条件的上市公司激励单独计税；非上市公司递延纳税、转让所得及境外抵免不在本测算内。广东养老已按 2026 新通知更新；广东失业费率仍待省级延续文件确认并标记为暂行；工伤单位费按二类行业 0.4% 估算，不影响个人到手。</p>
           </div>
         </div>
       </section>

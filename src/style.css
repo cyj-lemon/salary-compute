@@ -21,13 +21,14 @@
 }
 
 html {
-  min-width: 1080px;
   scroll-behavior: smooth;
+  scroll-padding-top: 16px;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
-  min-width: 1080px;
+  min-width: 0;
   min-height: 100vh;
   background: #f2f4f0;
 }
@@ -44,7 +45,9 @@ button {
 
 button:focus-visible,
 input:focus-visible,
-a:focus-visible {
+select:focus-visible,
+a:focus-visible,
+.data-table-wrap:focus-visible {
   outline: 3px solid rgba(22, 119, 109, 0.2);
   outline-offset: 2px;
 }
@@ -70,6 +73,7 @@ a:focus-visible {
 }
 
 .brand-mark {
+  flex-shrink: 0;
   width: 46px;
   height: 46px;
   display: grid;
@@ -115,6 +119,7 @@ a:focus-visible {
 }
 
 .status-dot {
+  flex-shrink: 0;
   width: 7px;
   height: 7px;
   border-radius: 50%;
@@ -129,13 +134,14 @@ main {
 
 .calculator-layout {
   display: grid;
-  grid-template-columns: 420px minmax(0, 1fr);
+  grid-template-columns: minmax(340px, 390px) minmax(0, 1fr);
   align-items: start;
   gap: 20px;
 }
 
 .input-panel,
 .summary-panel {
+  min-width: 0;
   border-radius: 6px;
 }
 
@@ -187,13 +193,16 @@ main {
 .city-switch {
   height: 44px;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   padding: 3px;
   background: #eef1ee;
   border-radius: 4px;
 }
 
 .city-switch button {
+  padding: 0 4px;
+  white-space: nowrap;
   border: 0;
   border-radius: 3px;
   background: transparent;
@@ -221,7 +230,7 @@ main {
 
 .field-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
 }
 
@@ -463,7 +472,7 @@ main {
 
 .base-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
 
@@ -565,6 +574,7 @@ main {
 }
 
 .check-row > span {
+  flex-shrink: 0;
   width: 18px;
   height: 18px;
   display: grid;
@@ -641,6 +651,8 @@ main {
 }
 
 .summary-panel {
+  container-type: inline-size;
+  scroll-margin-top: 16px;
   min-width: 0;
   overflow: hidden;
   color: white;
@@ -713,7 +725,7 @@ main {
 }
 
 .average-block {
-  min-width: 250px;
+  min-width: 200px;
   padding-left: 34px;
   border-left: 1px solid rgba(255, 255, 255, 0.15);
 }
@@ -843,6 +855,7 @@ main {
 }
 
 .analysis-section {
+  min-width: 0;
   margin-top: 26px;
   border: 1px solid var(--line);
   border-radius: 6px;
@@ -851,6 +864,9 @@ main {
 }
 
 .analysis-tabs {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
   height: 61px;
   display: flex;
   align-items: stretch;
@@ -860,6 +876,7 @@ main {
 }
 
 .analysis-tabs button {
+  flex-shrink: 0;
   position: relative;
   min-width: 110px;
   padding: 0 14px;
@@ -890,6 +907,7 @@ main {
 }
 
 .tab-content {
+  min-width: 0;
   padding: 32px;
 }
 
@@ -916,7 +934,7 @@ main {
   width: 100%;
   min-width: 1200px;
   border-collapse: collapse;
-  table-layout: fixed;
+  table-layout: auto;
   font-size: 11px;
   font-variant-numeric: tabular-nums;
 }
@@ -1101,6 +1119,12 @@ main {
   font-weight: 800;
 }
 
+.data-table tfoot td:first-child {
+  padding: 0 10px;
+  text-align: left;
+  white-space: normal;
+}
+
 .table-note,
 .neutral-note {
   display: flex;
@@ -1192,12 +1216,13 @@ main {
 
 .chart-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
 }
 
 .chart-block,
 .flow-chart {
+  min-width: 0;
   margin: 0;
   padding: 22px;
   border: 1px solid #dfe4e0;
@@ -1380,13 +1405,13 @@ main {
 
 .bonus-layout {
   display: grid;
-  grid-template-columns: 1fr 1.15fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
   gap: 20px;
 }
 
 .plan-comparison {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
 
@@ -1477,8 +1502,21 @@ main {
 
 .city-comparison {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
   gap: 14px;
+}
+
+.city-scope-note {
+  margin: 8px 0 0;
+}
+
+.city-policy-notes {
+  margin: 0 0 24px;
+  padding: 16px 20px 16px 36px;
+  background: var(--green-soft);
+  color: #4d5d59;
+  font-size: 12px;
+  line-height: 1.8;
 }
 
 .city-comparison article {
@@ -1573,7 +1611,7 @@ main {
 
 .policy-layout {
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   gap: 36px;
 }
 
@@ -1585,7 +1623,7 @@ main {
 .timeline-item {
   position: relative;
   display: grid;
-  grid-template-columns: 50px 1fr;
+  grid-template-columns: 50px minmax(0, 1fr);
   gap: 20px;
   padding-bottom: 25px;
 }
@@ -1704,12 +1742,362 @@ footer p {
   text-align: right;
 }
 
-@media (max-width: 1180px) {
-  .calculator-layout { grid-template-columns: 390px minmax(0, 1fr); }
-  .summary-head { padding-right: 30px; padding-left: 30px; }
-  .summary-head h2 { font-size: 36px; }
-  .result-metrics { padding: 0 30px; }
-  .income-breakdown { padding: 0 30px; }
-  .calculation-detail { grid-template-columns: 1fr 1.5fr; }
-  .base-detail { display: none; }
+.mobile-months,
+.mobile-edit-link {
+  display: none;
+}
+
+.panel-heading > div,
+.section-heading > div,
+.base-grid label,
+.plan-card,
+.timeline-block,
+.source-list {
+  min-width: 0;
+}
+
+.section-heading h2,
+.source-list a,
+.flow-item strong,
+.plan-card dd,
+.city-comparison dd,
+.calculation-detail dd {
+  overflow-wrap: anywhere;
+}
+
+.plan-card dd,
+.city-comparison dd {
+  min-width: 0;
+  text-align: right;
+}
+
+.plan-card dt,
+.city-comparison dt {
+  flex-shrink: 0;
+}
+
+.table-note,
+.neutral-note {
+  align-items: flex-start;
+  line-height: 1.7;
+}
+
+.policy-warning svg,
+.table-note svg,
+.neutral-note svg,
+.plan-badge svg {
+  flex-shrink: 0;
+}
+
+.chart-block figcaption,
+.flow-chart figcaption {
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.flow-items {
+  flex-wrap: wrap;
+}
+
+.flow-item {
+  flex-basis: 150px;
+}
+
+/* Summary columns follow their own available width, including narrow laptops. */
+@container (max-width: 640px) {
+  .summary-head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+    padding: 28px;
+  }
+
+  .summary-head h2 { font-size: clamp(28px, 7cqi, 40px); }
+
+  .average-block {
+    min-width: 0;
+    padding: 18px 0 0;
+    border-left: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .average-block strong { margin-top: 6px; }
+  .income-breakdown,
+  .result-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 0 12px;
+  }
+
+  .income-breakdown > div,
+  .result-metrics > div:nth-child(n) {
+    padding: 20px 16px;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .income-breakdown > div:nth-child(even),
+  .result-metrics > div:nth-child(even) { border-right: 0; }
+  .income-breakdown > div:last-child:nth-child(odd) { grid-column: 1 / -1; border-right: 0; }
+  .income-breakdown > div:last-child,
+  .income-breakdown > div:nth-last-child(2):nth-child(odd),
+  .result-metrics > div:nth-last-child(-n + 2) { border-bottom: 0; }
+  .policy-warning { padding: 16px 28px; align-items: flex-start; }
+}
+
+@media (max-width: 1279px) {
+  .topbar,
+  main,
+  footer { width: calc(100% - 40px); }
+  .calculator-layout { grid-template-columns: 350px minmax(0, 1fr); }
+  .input-panel { padding: 22px; }
+  .city-switch button span { display: none; }
+  .bonus-layout { grid-template-columns: minmax(0, 1fr); }
+  .plan-card { padding: 22px; }
+}
+
+/* Tablets use the full width for both input and results. */
+@media (max-width: 1023px) {
+  .calculator-layout { grid-template-columns: minmax(0, 1fr); }
+  .topbar { min-height: 112px; gap: 20px; }
+  .topbar h1 { font-size: 24px; }
+  .city-switch button span { display: inline; }
+  .input-panel { padding: 28px; }
+  .mobile-edit-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 10px;
+    color: #c9ebe5;
+    font-size: 14px;
+    text-underline-offset: 4px;
+  }
+  .chart-grid { grid-template-columns: minmax(0, 1fr); }
+  .flow-items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .flow-items > svg { display: none; }
+  .tab-content { padding: 26px; }
+  .policy-layout { gap: 24px; }
+  .section-heading { flex-wrap: wrap; gap: 10px; }
+  .section-heading p { margin: 0; text-align: left; }
+  footer { align-items: flex-start; flex-direction: column; gap: 12px; padding: 24px 0; }
+  footer p { text-align: left; }
+}
+
+/* Phones get readable cards and touch controls instead of a scaled-down table. */
+@media (max-width: 767px) {
+  .topbar,
+  main,
+  footer { width: calc(100% - 32px); }
+  .topbar { flex-direction: column; align-items: flex-start; gap: 16px; padding: 24px 0 20px; }
+  .brand-block { gap: 12px; }
+  .brand-mark { width: 42px; height: 42px; }
+  .topbar h1 { font-size: 23px; line-height: 1.3; }
+  .eyebrow { font-size: 10px; }
+  .subtitle { font-size: 12px; line-height: 1.5; }
+  .policy-stamp { font-size: 12px; }
+  main { margin-top: 20px; }
+  .calculator-layout { gap: 20px; }
+  .input-panel { padding: 20px; }
+  .panel-heading h2,
+  .section-heading h2 { font-size: 20px; }
+  .city-switch { height: 50px; }
+  .city-switch button { min-height: 44px; font-size: 14px; }
+  .city-switch button span { display: none; }
+  .field-row { gap: 12px; }
+  .field-group > label,
+  .choice-field > label,
+  .income-option-toggle strong,
+  .setting-summary strong { font-size: 14px; }
+  .amount-input { padding: 0 10px; gap: 5px; }
+  .amount-input input,
+  .amount-input.compact input,
+  .compact-income-field select,
+  .base-grid input,
+  .simple-field input,
+  .counter-row input { font-size: 16px; min-height: 44px; }
+  .amount-input.compact,
+  .compact-income-field select { height: 46px; }
+  .compact-income-field > span,
+  .base-grid label > span,
+  .range-field > span,
+  .simple-field > span,
+  .setting-summary small,
+  .schedule-note,
+  .form-hint,
+  .base-rule-note { font-size: 13px; }
+  .base-grid label > span { line-height: 1.5; }
+  .income-option { padding: 6px 0; }
+  .check-row { min-height: 44px; margin: 6px 0; font-size: 14px; }
+  .check-row > span { width: 20px; height: 20px; }
+  .icon-text-button { min-height: 44px; padding: 0 4px; flex-shrink: 0; font-size: 14px; }
+  .segmented-control { height: auto; min-height: 44px; }
+  .segmented-control button { min-height: 44px; font-size: 13px; padding: 6px; }
+  .expand-area { padding: 14px; }
+  .range-field input { height: 32px; margin: 4px 0 0; }
+  .counter-row { font-size: 14px; }
+  .supplementary-fund-toggle { flex-wrap: wrap; gap: 8px; padding: 12px 0; }
+  .supplementary-fund-toggle strong { font-size: 14px; }
+  .supplementary-fund-toggle small { flex-basis: 100%; margin-left: 28px; text-align: left; font-size: 12px; }
+  .calculate-button { height: 52px; font-size: 16px; }
+  .summary-head { padding: 24px; }
+  .summary-head p,
+  .average-block span { font-size: 14px; }
+  .summary-meta > span:last-child,
+  .average-block small { font-size: 12px; line-height: 1.6; }
+  .plan-badge { font-size: 12px; }
+  .income-breakdown,
+  .result-metrics { padding: 0 8px; }
+  .income-breakdown > div,
+  .result-metrics > div { padding: 18px 16px; }
+  .income-breakdown span,
+  .result-metrics span { font-size: 13px; }
+  .income-breakdown strong,
+  .result-metrics strong { font-size: 18px; }
+  .income-breakdown small,
+  .result-metrics small { font-size: 12px; line-height: 1.6; }
+  .policy-warning { padding: 16px 24px; font-size: 13px; line-height: 1.7; }
+  .analysis-section { margin-top: 20px; }
+  .analysis-tabs { position: sticky; top: 0; z-index: 5; height: 56px; padding: 0 8px; background: white; border-radius: 6px 6px 0 0; }
+  .analysis-tabs button { min-width: 100px; padding: 0 12px; font-size: 14px; }
+  .tab-content { padding: 22px 16px; }
+  .section-heading { margin-bottom: 20px; }
+  .section-heading p { font-size: 13px; line-height: 1.7; }
+  .data-table-wrap { display: none; }
+  .mobile-months { display: grid; gap: 12px; }
+  .month-card { min-width: 0; border: 1px solid var(--line); border-radius: 5px; background: white; }
+  .month-card.expanded { border-color: #78afa7; }
+  .month-card-toggle { display: flex; align-items: center; gap: 12px; width: 100%; padding: 16px 14px; border: 0; border-radius: 4px; background: transparent; cursor: pointer; text-align: left; }
+  .month-card-label { flex-shrink: 0; }
+  .month-card-label strong { display: block; font-size: 18px; }
+  .month-card-label small,
+  .month-card-cash small { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; }
+  .month-card-cash { min-width: 0; margin-left: auto; text-align: right; }
+  .month-card-cash strong { display: block; margin-top: 4px; color: var(--green); font-size: 20px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .month-card-toggle > svg { flex-shrink: 0; color: var(--green); transition: transform 160ms ease; }
+  .month-card.expanded .month-card-toggle > svg { transform: rotate(180deg); }
+  .month-card-overview { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 12px; margin: 0; padding: 12px 14px; border-top: 1px solid #e7ebe8; background: #f7f9f7; border-radius: 0 0 4px 4px; }
+  .month-card-overview > div:last-child { text-align: right; }
+  .month-card-overview dt { color: var(--muted); font-size: 12px; }
+  .month-card-overview dd { margin: 5px 0 0; font-size: 14px; overflow-wrap: anywhere; }
+  .month-card-detail { border-top: 1px solid var(--line); }
+  .month-contributions { display: grid; gap: 12px; margin: 0; padding: 18px 14px; }
+  .month-contributions > div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .month-contributions dt { flex-shrink: 0; color: var(--muted); font-size: 13px; }
+  .month-contributions dd { min-width: 0; margin: 0; text-align: right; font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
+  .mobile-year-total { padding: 18px 14px; background: var(--green-soft); border-radius: 4px; }
+  .mobile-year-total h3 { margin: 0 0 16px; font-size: 16px; }
+  .mobile-year-total .month-contributions { padding: 0; }
+  .calculation-detail { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 18px 14px; background: #eef4f1; }
+  .calculation-detail dl { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .calculation-detail dt { flex-shrink: 0; }
+  .calculation-detail dd { text-align: right; }
+  .calculation-detail dt,
+  .calculation-detail dd,
+  .formula-block span,
+  .base-detail > span { font-size: 13px; }
+  .formula-block p,
+  .base-detail p { font-size: 12px; line-height: 1.8; }
+  .base-detail p { flex-wrap: wrap; gap: 0 8px; margin-top: 6px; }
+  .base-detail small { font-size: 12px; }
+  .bonus-ledger-head { flex-wrap: wrap; gap: 10px; }
+  .bonus-ledger dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bonus-ledger dl > div { padding: 12px 10px; }
+  .bonus-ledger dt { font-size: 12px; }
+  .bonus-ledger dd { font-size: 14px; }
+  .bonus-ledger > p,
+  .table-note,
+  .neutral-note { font-size: 12px; line-height: 1.7; }
+  .chart-block,
+  .flow-chart { padding: 16px 12px; }
+  .chart-block figcaption span,
+  .flow-chart figcaption span { font-size: 12px; line-height: 1.6; }
+  .bar-chart { gap: 5px; height: 200px; }
+  .bar-column small,
+  .chart-axis span { font-size: 11px; }
+  .tax-chart svg,
+  .bonus-curve svg { height: auto; min-height: 120px; margin-top: 20px; display: block; }
+  .tax-line,
+  .bonus-line,
+  .tax-dot { vector-effect: non-scaling-stroke; }
+  .chart-axis { margin-top: 8px; }
+  .flow-items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+  .flow-items > svg { display: none; }
+  .flow-item { padding: 12px; }
+  .flow-item span,
+  .flow-item small { font-size: 12px; }
+  .plan-comparison { grid-template-columns: minmax(0, 1fr); }
+  .plan-card { padding: 20px 16px; }
+  .plan-card dt,
+  .plan-card dd,
+  .city-comparison dt,
+  .city-comparison dd { font-size: 14px; }
+  .plan-title span,
+  .plan-title em,
+  .city-net-label,
+  .city-name small,
+  .city-base-rule { font-size: 12px; }
+  .plan-title strong,
+  .city-name strong { font-size: 16px; }
+  .savings-callout,
+  .bonus-curve > p { font-size: 13px; line-height: 1.7; }
+  .curve-axis { margin-top: 4px; font-size: 12px; gap: 8px; overflow-wrap: anywhere; }
+  .city-comparison { grid-template-columns: minmax(0, 1fr); }
+  .city-net { font-size: 24px; }
+  .policy-layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .city-policy-notes { padding: 16px 16px 16px 30px; font-size: 13px; }
+  .city-policy-notes li + li { margin-top: 10px; }
+  .policy-layout h3 { font-size: 16px; }
+  .timeline-item { grid-template-columns: 40px minmax(0, 1fr); gap: 12px; }
+  .timeline-item > span { width: 40px; font-size: 12px; }
+  .timeline-item::before { left: 19px; }
+  .timeline-item strong { font-size: 14px; }
+  .timeline-item p { font-size: 13px; }
+  .source-list a { font-size: 14px; line-height: 1.7; }
+  .method-note { padding: 16px 12px; gap: 8px; }
+  .method-note p { font-size: 13px; }
+  footer { font-size: 12px; padding-bottom: max(24px, env(safe-area-inset-bottom)); }
+}
+
+@media (max-width: 399px) {
+  .topbar,
+  main,
+  footer { width: calc(100% - 24px); }
+  .topbar h1 { font-size: 20px; }
+  .input-panel { padding: 16px; }
+  .field-row,
+  .income-option-fields { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .income-option-fields { gap: 12px; }
+  .summary-head { padding: 22px 20px; }
+  .income-breakdown,
+  .result-metrics { padding: 0 4px; }
+  .income-breakdown > div,
+  .result-metrics > div { padding: 16px; }
+  .tab-content { padding: 20px 12px; }
+  .flow-items { grid-template-columns: minmax(0, 1fr); }
+  .bar-chart { gap: 3px; }
+  .setting-summary { gap: 6px; }
+  .setting-summary > div { gap: 8px; }
+  .setting-summary small { font-size: 12px; }
+}
+
+/* Keep tablet and phone landscape controls comfortable to tap as well. */
+@media (pointer: coarse) {
+  .city-switch { height: 50px; }
+  .city-switch button,
+  .icon-text-button,
+  .segmented-control button,
+  .check-row { min-height: 44px; }
+  .segmented-control { height: auto; min-height: 44px; }
+  .amount-input.compact,
+  .compact-income-field select { height: 46px; }
+  .amount-input input,
+  .amount-input.compact input,
+  .compact-income-field select,
+  .base-grid input,
+  .simple-field input,
+  .counter-row input { font-size: 16px; min-height: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }

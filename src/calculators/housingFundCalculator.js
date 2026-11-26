@@ -43,9 +43,10 @@ export function calculateHousingFund({
       Math.min(requestedSupplementaryRate, supplementaryLimits.max),
     )
     : 0
-  const basicEmployeeAmount = roundMoney(actualBase * normalizedRate)
+  const roundContribution = policy.amountRounding === 'yuan' ? Math.round : roundMoney
+  const basicEmployeeAmount = roundContribution(actualBase * normalizedRate)
   const basicEmployerAmount = basicEmployeeAmount
-  const supplementaryEmployeeAmount = roundMoney(actualBase * normalizedSupplementaryRate)
+  const supplementaryEmployeeAmount = roundContribution(actualBase * normalizedSupplementaryRate)
   const supplementaryEmployerAmount = supplementaryEmployeeAmount
   const employeeAmount = sumMoney([basicEmployeeAmount, supplementaryEmployeeAmount])
   const employerAmount = sumMoney([basicEmployerAmount, supplementaryEmployerAmount])

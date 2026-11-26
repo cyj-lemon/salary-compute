@@ -1,3 +1,5 @@
+import { HANGZHOU_POLICY_SOURCES as hangzhou } from './hangzhouPolicySources.js'
+
 const source = (name, url) => ({ name, url })
 
 export const INSURANCE_LABELS = {
@@ -80,6 +82,10 @@ const guangdongPensionRates = source(
   '广东省税务局：企业职工养老保险单位缴费比例',
   'https://guangdong.chinatax.gov.cn/gdsw/zqsw_tzgg/2024-12/30/content_018b45af0f1947eb81918886a2d9dfd2.shtml',
 )
+export const GUANGDONG_PENSION_2026_SOURCE = source(
+  '广东省税务局：2026 养老基数（粤人社发〔2026〕24号）',
+  'https://guangdong.chinatax.gov.cn/gdsw/mmsw_gkwj/2026-10/13/content_87b090a21cbb45a3b8adb477f596793a.shtml',
+)
 const guangdongUnemploymentRates = source(
   '广东省税务局：失业保险阶段性费率（公布执行至 2025 年末）',
   'https://guangdong.chinatax.gov.cn/gdsw/ssfggds/2025-03/27/content_35c3b0d4c031493ab5ba813f454e2608.shtml',
@@ -108,6 +114,25 @@ const rule = (effectiveFrom, effectiveTo, lowerLimit, upperLimit, employeeRate, 
 })
 
 export const SOCIAL_INSURANCE_RULES = {
+  hangzhou: {
+    pension: [rule('2026-01-01', '2026-12-31', 5122, 25611, 0.08, 0.16, hangzhou.socialBase, {
+      rateSource: hangzhou.pension,
+    })],
+    medical: [rule('2026-01-01', '2026-12-31', 5122, 25611, 0.02, 0.095, hangzhou.socialBase, {
+      rateSource: hangzhou.medical,
+    })],
+    unemployment: [rule('2026-01-01', '2026-12-31', 5122, 25611, 0.005, 0.015, hangzhou.socialBase, {
+      rateSource: hangzhou.unemployment,
+      provisional: true,
+      provisionalReason: '杭州失业保险个人 0.5%；单位暂按降费到期后的常规 1.5% 估算，待征收口径确认，不影响个人到手。',
+    })],
+    injury: [rule('2026-01-01', '2026-12-31', 5122, 25611, 0, 0.004, hangzhou.socialBase, industryRateEstimate(
+      0.002, 0.019, hangzhou.injury,
+      '按二类行业 0.4% 估算，实际按行业类别及浮动费率核定。',
+    ))],
+    // 医保单位 9.5% 已含生育保险 0.6%，单列项目不重复计费。
+    maternity: [rule('2026-01-01', '2026-12-31', 5122, 25611, 0, 0, hangzhou.medical)],
+  },
   beijing: {
     pension: [
       rule('2026-01-01', '2026-06-30', 7162, 35811, 0.08, 0.16, beijing2025, { rateSource: beijingRates }),
@@ -179,10 +204,10 @@ export const SOCIAL_INSURANCE_RULES = {
     ],
   },
   guangzhou: {
-    pension: [rule('2026-01-01', '2026-12-31', 5510, 27549, 0.08, 0.16, guangzhouPension, {
-      provisional: true,
-      rateSource: guangdongPensionRates,
-    })],
+    pension: [
+      rule('2026-01-01', '2026-06-30', 5510, 27549, 0.08, 0.16, GUANGDONG_PENSION_2026_SOURCE, { rateSource: guangdongPensionRates }),
+      rule('2026-07-01', '2026-12-31', 5521, 27603, 0.08, 0.16, GUANGDONG_PENSION_2026_SOURCE, { rateSource: guangdongPensionRates }),
+    ],
     medical: [rule('2026-01-01', '2026-12-31', 6234, 31170, 0.02, 0.06, guangzhouMedical)],
     unemployment: [
       rule('2026-01-01', '2026-06-30', 2500, 41697, 0.002, 0.008, guangzhouPension, {
@@ -216,10 +241,10 @@ export const SOCIAL_INSURANCE_RULES = {
     maternity: [rule('2026-01-01', '2026-12-31', 6234, 31170, 0, 0.0085, guangzhouMedical)],
   },
   shenzhen: {
-    pension: [rule('2026-01-01', '2026-12-31', 4775, 27549, 0.08, 0.16, shenzhenPension, {
-      provisional: true,
-      rateSource: guangdongPensionRates,
-    })],
+    pension: [
+      rule('2026-01-01', '2026-06-30', 5510, 27549, 0.08, 0.16, GUANGDONG_PENSION_2026_SOURCE, { rateSource: guangdongPensionRates }),
+      rule('2026-07-01', '2026-12-31', 5521, 27603, 0.08, 0.16, GUANGDONG_PENSION_2026_SOURCE, { rateSource: guangdongPensionRates }),
+    ],
     medical: [rule('2026-01-01', '2026-12-31', 6727, 33633, 0.02, 0.06, shenzhenMedical, {
       rateSource: shenzhenMedicalRates,
     })],

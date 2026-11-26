@@ -231,7 +231,7 @@ export function calculateIncome(input) {
   }
 }
 
-export function compareCities(input, cities = ['beijing', 'shanghai', 'guangzhou', 'shenzhen']) {
+export function compareCities(input, cities = Object.keys(CITY_META)) {
   return cities.map((city) => {
     const result = calculateIncome({ ...input, city })
     return { city, ...result.summary }

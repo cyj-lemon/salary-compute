@@ -1,0 +1,3 @@
+# Preserve downloaded policy originals so their manifest hashes remain valid.
+docs/policies/*/*.html -text -whitespace
+docs/policies/*/*.pdf -text
