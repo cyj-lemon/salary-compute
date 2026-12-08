@@ -29,9 +29,27 @@ test('海报快照独立于后续表单和结果变化，文件名使用上海�
   const poster = createPosterModel(result, new Date('2026-12-07T17:00:00Z'))
   result.input.city = 'hangzhou'
   result.summary.annualFinalIncome = 0
+  const firstMonthCash = result.months[0].takeHome
+  result.months[0].takeHome = 0
   assert.equal(poster.city, '北京')
   assert.equal(poster.totalIncome, 428701.2)
+  assert.equal(poster.months[0].takeHome, firstMonthCash)
   assert.equal(poster.filename, '2026-北京-薪酬海报-2026-12-08.png')
+})
+
+test('海报完整保留十二个月实际税后现金及合计，不将年终奖和股权摊入月份', () => {
+  for (const city of ['beijing', 'shanghai', 'guangzhou', 'shenzhen', 'hangzhou']) {
+    const result = calculateIncome({ city, salary: 30000, housingAllowance: 2000,
+      signingBonus: 60000, signingBonusSchedule: 'semiannual', bonus: 100000, equityIncentiveAmount: 100000 })
+    const poster = createPosterModel(result)
+    assert.deepEqual(poster.months.map(month => month.month), Array.from({ length: 12 }, (_, i) => i + 1))
+    assert.deepEqual(poster.months.map(month => month.takeHome), result.months.map(month => month.takeHome))
+    assert.equal(sumMoney(poster.months.map(month => month.takeHome)), poster.annualSalaryCash)
+    assert.equal(poster.annualSalaryCash, result.summary.annualSalaryTakeHome)
+    assert.equal(sumMoney([poster.annualSalaryCash, result.summary.annualBonusNet]), poster.cashIncome)
+    assert.ok(poster.months[5].takeHome > poster.months[4].takeHome, `${city} 六月签字费应体现于当月`)
+    assert.notEqual(poster.months[0].takeHome, poster.monthlyIncome)
+  }
 })
 
 test('零收入和显式缴费造成的负现金在海报中如实保留', () => {

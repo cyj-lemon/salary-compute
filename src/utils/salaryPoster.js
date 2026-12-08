@@ -26,6 +26,8 @@ export function createPosterModel(result, generatedAt = new Date()) {
     // annualTakeHome also includes equity; use cash components explicitly.
     cashIncome: sumMoney([s.annualSalaryTakeHome, s.annualBonusNet]),
     monthlyIncome: s.averageMonthlyFinalIncome,
+    months: result.months.map(month => ({ month: month.month, takeHome: month.takeHome })),
+    annualSalaryCash: s.annualSalaryTakeHome,
     rows,
     facts: [
       ['税前月薪', formatMoney(input.salary)], ['税前年终奖', formatMoney(s.annualBonusGross)],
@@ -69,7 +71,11 @@ export async function renderSalaryPoster(model) {
   }
   const rowLines = model.rows.map(row => wrap(row.hint, 880))
   const rowHeights = rowLines.map(lines => 94 + lines.length * 30)
-  const factsTop = 622 + rowHeights.reduce((a, b) => a + b + 14, 0) + 52
+  const monthsTop = 622 + rowHeights.reduce((a, b) => a + b + 14, 0) + 52
+  const monthNoteLines = wrap('工资、房补与签字费扣除个人社保、公积金及个税后的现金；年终奖和股权单独展示，不分摊到月份。', 952)
+  const monthsGridTop = monthsTop + 52 + monthNoteLines.length * 32 + 20
+  const monthsTotalTop = monthsGridTop + Math.ceil(model.months.length / 2) * 88 + 8
+  const factsTop = monthsTotalTop + 104
   const notesTop = factsTop + 340
   const noteLines = model.notes.map(note => wrap(note, 920, 22))
   const footerTop = notesTop + 62 + noteLines.reduce((total, lines) => total + lines.length * 32 + 12, 0)
@@ -120,6 +126,20 @@ export async function renderSalaryPoster(model) {
     rowLines[index].forEach((line, lineIndex) => text(line, 92, y + 78 + lineIndex * 30, 22, '#68736f'))
     y += h + 14
   })
+
+  text('1—12 月税后到手', 64, monthsTop, 28, '#182321', 700)
+  text('每月现金 / 元', 1016, monthsTop + 4, 21, '#68736f', 400, 300, 'right')
+  monthNoteLines.forEach((line, index) => text(line, 64, monthsTop + 52 + index * 32, 22, '#68736f'))
+  model.months.forEach((month, index) => {
+    const x = index % 2 === 0 ? 64 : 552
+    const top = monthsGridTop + Math.floor(index / 2) * 88
+    box(x, top, 464, 72, '#ffffff', 10)
+    text(`${month.month} 月`, x + 20, top + 25, 24, '#52645e', 600, 70)
+    text(formatMoney(month.takeHome), x + 444, top + 21, 32, '#16776d', 700, 330, 'right')
+  })
+  box(64, monthsTotalTop, 952, 68, '#e5f2ef', 10)
+  text('12 个月工资性现金合计', 84, monthsTotalTop + 23, 24, '#344b43', 600, 430)
+  text(formatMoney(model.annualSalaryCash), 996, monthsTotalTop + 19, 34, '#16776d', 700, 450, 'right')
 
   text('测算条件与扣缴', 64, factsTop, 28, '#182321', 700)
   model.facts.forEach(([label, value], index) => {
