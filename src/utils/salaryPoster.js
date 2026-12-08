@@ -48,10 +48,14 @@ export function createPosterModel(result, generatedAt = new Date()) {
 // Draw at a fixed export resolution, independent of screen width and device DPR.
 // No DOM screenshots, network assets, or third-party uploads are involved.
 export async function renderSalaryPoster(model) {
-  await document.fonts?.ready
+  // A stalled font loader must not leave the preview permanently loading.
+  if (document.fonts?.ready) await new Promise(resolve => {
+    const timer = setTimeout(resolve, 1200)
+    Promise.resolve(document.fonts.ready).then(() => { clearTimeout(timer); resolve() }, () => { clearTimeout(timer); resolve() })
+  })
   const canvas = document.createElement('canvas')
   const ctx = canvas.getContext('2d')
-  if (!ctx) throw new Error('当前浏览器无法生成图片，请尝试其他浏览器。')
+  if (!ctx) throw new Error('图片绘制暂不可用，请关闭海报后重试。')
   const width = 1080
   const fontFamily = '"PingFang SC", "Microsoft YaHei", system-ui, sans-serif'
   const font = (size, weight = 400) => { ctx.font = `${weight} ${size}px ${fontFamily}` }
@@ -92,9 +96,20 @@ export async function renderSalaryPoster(model) {
     ctx.fillText(String(value), x, y)
   }
   function box(x, y, w, h, color, radius = 16) {
+    const r = Math.min(radius, w / 2, h / 2)
     ctx.fillStyle = color
     ctx.beginPath()
-    ctx.roundRect(x, y, w, h, radius)
+    // roundRect is missing in some embedded browsers; these path APIs are older.
+    ctx.moveTo(x + r, y)
+    ctx.lineTo(x + w - r, y)
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r)
+    ctx.lineTo(x + w, y + h - r)
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h)
+    ctx.lineTo(x + r, y + h)
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r)
+    ctx.lineTo(x, y + r)
+    ctx.quadraticCurveTo(x, y, x + r, y)
+    ctx.closePath()
     ctx.fill()
   }
   ctx.fillStyle = '#f2f4f0'
@@ -158,10 +173,23 @@ export async function renderSalaryPoster(model) {
   })
   text('薪酬计算器', 64, footerTop + 34, 22, '#16776d', 700)
   text(`生成于 ${model.date}`, 1016, footerTop + 34, 21, '#68736f', 400, 400, 'right')
-  const blob = await new Promise((resolve, reject) => canvas.toBlob(
-    value => value ? resolve(value) : reject(new Error('图片生成失败，请重试。')), 'image/png',
-  ))
-  // Release the drawing buffer after encoding, especially on mobile devices.
-  canvas.width = canvas.height = 0
-  return blob
+  try {
+    if (typeof canvas.toBlob !== 'function') {
+      const bytes = Uint8Array.from(atob(canvas.toDataURL('image/png').split(',')[1]), char => char.charCodeAt(0))
+      return new Blob([bytes], { type: 'image/png' })
+    }
+    return await new Promise((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error('图片生成超时，请重试。')), 10000)
+      try {
+        canvas.toBlob(value => {
+          clearTimeout(timer)
+          if (value) resolve(value)
+          else reject(new Error('图片生成失败，请重试。'))
+        }, 'image/png')
+      } catch (cause) { clearTimeout(timer); reject(cause) }
+    })
+  } finally {
+    // Release the drawing buffer on success, failure and timeout.
+    canvas.width = canvas.height = 0
+  }
 }
