@@ -664,6 +664,38 @@ main {
   animation: resultPulse 650ms ease;
 }
 
+.summary-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.summary-actions > span { color: #b6c9c5; font-size: 13px; }
+.poster-trigger {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid #79bcb2;
+  border-radius: 5px;
+  color: #e4f4ee;
+  background: #25453e;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.poster-trigger:hover { background: #31584e; }
+@media (max-width: 399px) {
+  .summary-actions { padding: 16px 20px; }
+  .poster-trigger { width: 100%; }
+}
+
 @keyframes resultPulse {
   40% { color: #f1bf52; transform: translateY(-2px); }
 }

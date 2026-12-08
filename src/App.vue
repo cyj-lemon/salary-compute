@@ -2,6 +2,8 @@
 import { computed, nextTick, reactive, ref, toRaw, watch } from 'vue'
 import MonthCalculationDetail from './components/MonthCalculationDetail.vue'
 import MobileMonthlyLedger from './components/MobileMonthlyLedger.vue'
+import SalaryPosterDialog from './components/SalaryPosterDialog.vue'
+import { createPosterModel } from './utils/salaryPoster.js'
 import { formatMoney, formatCompact, formatPercent, formatRate } from './utils/formatters.js'
 import {
   Calculator,
@@ -11,6 +13,7 @@ import {
   CircleAlert,
   ExternalLink,
   Info,
+  ImageDown,
   Landmark,
   Settings2,
 } from 'lucide-vue-next'
@@ -86,6 +89,11 @@ const activeTab = ref('details')
 const expandedMonth = ref(null)
 const justCalculated = ref(false)
 const summaryPanel = ref(null)
+const posterModel = ref(null)
+
+function openSalaryPoster() {
+  posterModel.value = createPosterModel(result.value)
+}
 
 function createCalculationInput() {
   const cleanInput = structuredClone(toRaw(form))
@@ -526,6 +534,10 @@ const tabs = [
         </aside>
 
         <section ref="summaryPanel" class="summary-panel" :class="{ pulse: justCalculated }" aria-label="计算结果">
+          <div class="summary-actions">
+            <span>{{ CITY_META[calculationInput.city].name }} · {{ calculationInput.year }} 年度薪酬</span>
+            <button type="button" class="poster-trigger" @click="openSalaryPoster"><ImageDown :size="18" />生成薪酬海报</button>
+          </div>
           <div class="summary-head">
             <div>
               <span class="step-label light">02 / RESULT</span>
@@ -833,5 +845,6 @@ const tabs = [
       <div><Landmark :size="18" /><span>2026 个人税前税后收入计算器</span></div>
       <p>本计算器结果仅供个人测算参考，实际缴税和缴费金额以税务、社保、公积金等官方系统核定结果为准。</p>
     </footer>
+    <SalaryPosterDialog v-if="posterModel" :model="posterModel" @close="posterModel = null" />
   </div>
 </template>
